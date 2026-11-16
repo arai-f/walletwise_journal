@@ -49,8 +49,8 @@ const NotificationBanner = () => {
 	const typeConfig = {
 		success: "bg-green-500",
 		warning: "bg-orange-500",
-		error: "bg-red-600",
-		info: "bg-indigo-600",
+		error: "bg-danger",
+		info: "bg-primary",
 	};
 
 	const bgColor = typeConfig[notification.type] || typeConfig.error;

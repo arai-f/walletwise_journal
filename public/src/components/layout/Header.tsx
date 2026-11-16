@@ -177,9 +177,9 @@ export default function Header({
 						<span
 							className={`text-lg font-bold tabular-nums leading-tight truncate ${
 								stats.dailyNet > 0
-									? "text-green-600"
+									? "text-success"
 									: stats.dailyNet < 0
-										? "text-red-600"
+										? "text-danger"
 										: "text-neutral-600"
 							}`}
 						>
@@ -197,9 +197,9 @@ export default function Header({
 						<span
 							className={`text-lg font-bold tabular-nums leading-tight truncate ${
 								stats.monthlyNet > 0
-									? "text-green-600"
+									? "text-success"
 									: stats.monthlyNet < 0
-										? "text-red-600"
+										? "text-danger"
 										: "text-neutral-600"
 							}`}
 						>

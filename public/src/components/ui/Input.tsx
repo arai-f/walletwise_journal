@@ -58,7 +58,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 						type={type}
 						className={`h-9 w-full border border-neutral-300 rounded-lg px-3 ${
 							startAdornment ? "pl-8" : ""
-						} text-sm text-neutral-900 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-white placeholder-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-500 transition-shadow ${inputClassName}`}
+						} text-sm text-neutral-900 focus:ring-2 focus:ring-primary focus:border-primary bg-white placeholder-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-500 transition-shadow ${inputClassName}`}
 						{...props}
 					/>
 				</div>

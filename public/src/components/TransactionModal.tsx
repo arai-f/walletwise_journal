@@ -256,7 +256,7 @@ export default function TransactionModal({
 								<button
 									type="button"
 									onClick={() => fileCameraRef.current?.click()}
-									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-indigo-400 hover:text-indigo-600 transition group"
+									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-indigo-400 hover:text-primary transition group"
 								>
 									<div className="w-8 h-8 rounded-full bg-white grid place-items-center shadow-sm text-indigo-500 group-hover:text-white group-hover:bg-indigo-500 transition-colors">
 										<FontAwesomeIcon
@@ -264,7 +264,7 @@ export default function TransactionModal({
 											className="text-base leading-none"
 										/>
 									</div>
-									<span className="text-xs font-bold text-neutral-600 group-hover:text-indigo-700">
+									<span className="text-xs font-bold text-neutral-600 group-hover:text-primary-dark">
 										読み取り
 									</span>
 								</button>

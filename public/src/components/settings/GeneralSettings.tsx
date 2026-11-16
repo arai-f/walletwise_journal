@@ -110,7 +110,7 @@ export default function GeneralSettings({
 							disabled={loading}
 							className={`flex-1 py-2 text-sm font-medium rounded-lg border transition ${
 								displayPeriod === period
-									? "bg-indigo-50 border-primary text-primary"
+									? "bg-primary-light border-primary text-primary"
 									: "border-neutral-200 text-neutral-600 hover:bg-neutral-50"
 							}`}
 						>

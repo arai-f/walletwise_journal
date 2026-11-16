@@ -37,6 +37,7 @@ export const THEME_COLORS = {
 	neutral: {
 		text: "#374151",
 		subtext: "#6b7280",
+		disabled: "#9ca3af",
 		border: "#e5e7eb",
 		grid: "#e5e7eb",
 		bg: "#f9fafb",
@@ -368,7 +369,7 @@ export function summarizeTransactions(
 						: id === SYSTEM_BALANCE_ADJUSTMENT_CATEGORY_ID
 							? "残高調整"
 							: "未分類",
-					color: cat ? stringToColor(cat.name) : "#9CA3AF",
+					color: cat ? stringToColor(cat.name) : THEME_COLORS.neutral.disabled,
 				};
 			})
 			.sort((a, b) => b.amount - a.amount);

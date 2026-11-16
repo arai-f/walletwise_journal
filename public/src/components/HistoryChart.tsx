@@ -87,7 +87,7 @@ const CustomTooltip = ({ active, payload, label, isMasked, variant }: CustomTool
 							{variant === "cockpit" ? "残高" : "総資産"}
 						</span>
 						<span
-							className={`font-bold tabular-nums text-base ${variant === "cockpit" ? "text-indigo-600" : "text-neutral-700"}`}
+							className={`font-bold tabular-nums text-base ${variant === "cockpit" ? "text-primary" : "text-neutral-700"}`}
 						>
 							{formatCurrency(value, isMasked)}
 						</span>
@@ -186,7 +186,7 @@ export default function HistoryChart({
 
 	const strokeColor = isCockpit ? "#ffffff" : THEME_COLORS.primary;
 	const gridColor = isCockpit ? "rgba(255,255,255,0.1)" : "#f3f4f6";
-	const textColor = isCockpit ? "rgba(255,255,255,0.6)" : "#6b7280";
+	const textColor = isCockpit ? "rgba(255,255,255,0.6)" : THEME_COLORS.neutral.subtext;
 
 	// コンテナとチャートのクラス定義
 	const containerClass = isCockpit

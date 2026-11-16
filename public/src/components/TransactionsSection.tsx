@@ -412,7 +412,7 @@ const TransactionsSection = ({
 					>
 						<FontAwesomeIcon
 							icon={faPlus}
-							className="text-2xl text-indigo-600"
+							className="text-2xl text-primary"
 						/>
 					</button>
 				</div>

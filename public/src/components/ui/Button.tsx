@@ -3,21 +3,21 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 // スタイルバリアントの定義
 const variants = {
 	primary:
-		"bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm focus:ring-indigo-600",
+		"bg-primary hover:bg-primary-dark text-white font-bold shadow-sm focus:ring-primary",
 	secondary:
 		"bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 font-bold focus:ring-neutral-200",
 	danger:
-		"bg-red-600 hover:bg-red-700 text-white font-bold shadow-sm focus:ring-red-600",
-	"danger-ghost": "bg-red-50 text-red-600 hover:bg-red-100 font-bold",
+		"bg-danger hover:bg-danger-dark text-white font-bold shadow-sm focus:ring-danger",
+	"danger-ghost": "bg-red-50 text-danger hover:bg-danger-light font-bold",
 	success:
-		"bg-green-600 hover:bg-green-700 text-white font-bold shadow-sm focus:ring-green-600",
+		"bg-success hover:bg-success-dark text-white font-bold shadow-sm focus:ring-success",
 	ghost:
 		"text-neutral-600 hover:text-neutral-900 bg-transparent hover:bg-neutral-100",
 	dashed:
 		"border-2 border-dashed border-neutral-300 text-neutral-600 hover:bg-neutral-50 hover:border-neutral-400 font-bold",
 	icon: "p-2 text-neutral-600 hover:bg-neutral-100 rounded-full",
-	menu: "block px-6 py-3 text-neutral-800 hover:bg-indigo-50 text-left w-full",
-	danger_text: "text-red-600 hover:bg-red-50 font-bold",
+	menu: "block px-6 py-3 text-neutral-800 hover:bg-primary-light text-left w-full",
+	danger_text: "text-danger hover:bg-red-50 font-bold",
 };
 
 type ButtonVariant = keyof typeof variants;

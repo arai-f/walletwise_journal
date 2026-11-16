@@ -239,7 +239,7 @@ export default function DashboardSummary({
 											{account.name}
 										</span>
 										<div
-											className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${isActive ? "bg-indigo-600 text-white" : "bg-neutral-50 text-neutral-400 group-hover:bg-indigo-50 group-hover:text-indigo-600"}`}
+											className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${isActive ? "bg-primary text-white" : "bg-neutral-50 text-neutral-400 group-hover:bg-primary-light group-hover:text-primary"}`}
 										>
 											<FontAwesomeIcon
 												icon={getIcon(account.icon)}

@@ -98,7 +98,7 @@ export default function SettingsMenu({
 					onClick={() => onNavigate(item.id, item.title)}
 					className="w-full text-left flex items-center py-3.5 px-5 border-b border-neutral-100 bg-white hover:bg-neutral-50 transition"
 				>
-					<div className="w-8 h-8 rounded-md bg-indigo-50 flex items-center justify-center text-indigo-600 mr-3 shrink-0">
+					<div className="w-8 h-8 rounded-md bg-primary-light flex items-center justify-center text-primary mr-3 shrink-0">
 						<FontAwesomeIcon icon={item.icon} className="text-sm" />
 					</div>
 					<div className="flex flex-col">

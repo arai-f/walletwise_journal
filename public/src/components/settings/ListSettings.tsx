@@ -131,7 +131,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 			const style = document.createElement("style");
 			style.id = "sortable-styles";
 			style.innerHTML = `
-                .sortable-ghost { opacity: 0.4; background: #e5e5e5; }
+                .sortable-ghost { opacity: 0.4; background: var(--color-neutral-200); }
                 .sortable-drag { background: white; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); transform: scale(1.02); }
             `;
 			document.head.appendChild(style);
@@ -306,7 +306,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 							setIsAdding(true);
 							setEditingId(null);
 						}}
-						className="text-indigo-600 hover:text-indigo-700 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+						className="text-primary hover:text-primary-dark font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
 						disabled={isAdding || editingId !== null}
 					>
 						<FontAwesomeIcon icon={faPlus} /> 追加
@@ -319,7 +319,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 							type="text"
 							value={newItemName}
 							onChange={(e) => setNewItemName(e.target.value)}
-							className="grow border-neutral-300 rounded-lg px-2 h-9 text-sm focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
 							placeholder={`新しい${title}名`}
 							autoFocus
 							onCompositionStart={handleCompositionStart}
@@ -337,7 +337,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 						</button>
 						<button
 							onClick={handleCancelAction}
-							className="text-red-500 hover:text-red-600 p-1"
+							className="text-red-500 hover:text-danger p-1"
 						>
 							<FontAwesomeIcon icon={faTimes} />
 						</button>
@@ -523,7 +523,7 @@ function ListItem({
 				{itemType === "account" && (
 					<button
 						onClick={onEditIcon}
-						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-indigo-50 hover:bg-indigo-100 text-indigo-500"
+						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-primary-light hover:bg-indigo-100 text-indigo-500"
 					>
 						<FontAwesomeIcon icon={getIcon((item as Account).icon)} />
 					</button>
@@ -536,7 +536,7 @@ function ListItem({
 								type="text"
 								value={editName}
 								onChange={(e) => setEditName(e.target.value)}
-								className="w-full border border-neutral-300 rounded px-2 h-8 text-base"
+								className="w-full border border-neutral-300 rounded px-2 h-8 text-base text-neutral-900 bg-white"
 								onCompositionStart={handleCompositionStart}
 								onCompositionEnd={handleCompositionEnd}
 								onKeyDown={(e) => {
@@ -571,7 +571,7 @@ function ListItem({
 				{isEditable && !isEditing && (
 					<button
 						onClick={() => onStartEdit(item.id)}
-						className="text-indigo-600 hover:text-indigo-700 p-2 rounded-lg hover:bg-indigo-50 transition"
+						className="text-primary hover:text-primary-dark p-2 rounded-lg hover:bg-primary-light transition"
 						title="名前を編集"
 					>
 						<FontAwesomeIcon icon={faPen} className="text-sm" />
@@ -580,7 +580,7 @@ function ListItem({
 				{isDeletable ? (
 					<button
 						onClick={handleDelete}
-						className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+						className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
 						title="削除"
 					>
 						<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -661,7 +661,7 @@ function BalanceAdjustItem({
 	return (
 		<div className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 bg-white hover:bg-neutral-50 transition gap-3 sm:gap-4">
 			<div className="flex items-center gap-3">
-				<div className="w-9 h-9 flex items-center justify-center rounded-lg bg-indigo-50 text-indigo-500 shrink-0">
+				<div className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-indigo-500 shrink-0">
 					<FontAwesomeIcon icon={getIcon(account.icon)} />
 				</div>
 				<span className="font-medium text-neutral-900 text-base">
@@ -675,7 +675,7 @@ function BalanceAdjustItem({
 					</div>
 					<input
 						type="number"
-						className="w-full border-neutral-200 rounded-md pl-8 pr-3 h-9 text-sm text-right text-neutral-900 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-neutral-50"
+						className="w-full border-neutral-200 rounded-md pl-8 pr-3 h-9 text-sm text-right text-neutral-900 focus:ring-2 focus:ring-primary focus:border-primary bg-neutral-50"
 						placeholder={currentBalance.toLocaleString()}
 						value={inputVal}
 						onChange={(e) => setInputVal(e.target.value)}
@@ -683,7 +683,7 @@ function BalanceAdjustItem({
 				</div>
 				<button
 					onClick={handleAdjust}
-					className="bg-indigo-600 text-white px-4 py-1.5 rounded-md hover:bg-indigo-700 shrink-0 text-sm font-bold shadow-sm"
+					className="bg-primary text-white px-4 py-1.5 rounded-md hover:bg-primary-dark shrink-0 text-sm font-bold shadow-sm"
 				>
 					調整
 				</button>

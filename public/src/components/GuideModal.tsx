@@ -128,7 +128,7 @@ const GuideModal: FC<GuideModalProps> = ({
 							aria-label={`ステップ ${index + 1} へ`}
 							className={`h-2 rounded-full transition-all pointer-events-auto cursor-pointer ${
 								activeStep === index
-									? "w-5 bg-indigo-600 shadow-xs"
+									? "w-5 bg-primary shadow-xs"
 									: "w-2 bg-neutral-300 hover:bg-neutral-400"
 							}`}
 						/>

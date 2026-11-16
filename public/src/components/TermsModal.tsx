@@ -68,7 +68,7 @@ const TermsModal: FC<TermsModalProps> = ({
 					<button
 						id="terms-agree-btn"
 						onClick={onAgree}
-						className="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm transition cursor-pointer"
+						className="px-5 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-primary-dark shadow-sm transition cursor-pointer"
 					>
 						同意する
 					</button>

@@ -237,7 +237,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					<button
 						onClick={() => setActiveForm("addKeyword")}
 						disabled={activeForm !== null}
-						className="text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+						className="text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						<FontAwesomeIcon icon={faPlus} /> 追加
 					</button>
@@ -247,7 +247,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					<div className="flex items-center gap-2 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
 						<input
 							type="text"
-							className="grow border-neutral-300 rounded-lg px-2 h-9 text-sm focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
 							placeholder="除外するキーワード"
 							value={newKeyword}
 							onChange={(e) => setNewKeyword(e.target.value)}
@@ -268,7 +268,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						</button>
 						<button
 							onClick={handleCancel}
-							className="text-red-500 hover:text-red-600 p-1"
+							className="text-red-500 hover:text-danger p-1"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -285,7 +285,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							<span className="font-medium text-neutral-900">{word}</span>
 							<button
 								onClick={() => handleDeleteKeyword(word)}
-								className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+								className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
 								title="削除"
 							>
 								<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -310,7 +310,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					<button
 						onClick={handleAddRuleStart}
 						disabled={activeForm !== null}
-						className="text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+						className="text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						<FontAwesomeIcon icon={faPlus} /> 追加
 					</button>
@@ -342,7 +342,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 								分類先
 							</label>
 							<Select
-								className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+								className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
 								value={newRuleCategory}
 								onChange={(e) => setNewRuleCategory(e.target.value)}
 							>
@@ -373,7 +373,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							</button>
 							<button
 								onClick={handleCancel}
-								className="text-red-500 hover:text-red-600 p-1"
+								className="text-red-500 hover:text-danger p-1"
 								title="キャンセル"
 							>
 								<FontAwesomeIcon icon={faTimes} />
@@ -416,7 +416,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 											分類先
 										</label>
 										<Select
-											className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+											className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
 											value={newRuleCategory}
 											onChange={(e) => setNewRuleCategory(e.target.value)}
 										>
@@ -447,7 +447,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 										</button>
 										<button
 											onClick={handleCancel}
-											className="text-red-500 hover:text-red-600 p-1"
+											className="text-red-500 hover:text-danger p-1"
 											title="キャンセル"
 										>
 											<FontAwesomeIcon icon={faTimes} />
@@ -477,14 +477,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 								<div className="flex items-center gap-1 shrink-0">
 									<button
 										onClick={() => handleEditRule(rule)}
-										className="text-indigo-600 hover:text-indigo-700 p-2 rounded-lg hover:bg-indigo-50 transition"
+										className="text-primary hover:text-primary-dark p-2 rounded-lg hover:bg-primary-light transition"
 										title="編集"
 									>
 										<FontAwesomeIcon icon={faPen} className="text-sm" />
 									</button>
 									<button
 										onClick={() => handleDeleteRule(rule.keyword)}
-										className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+										className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
 										title="削除"
 									>
 										<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

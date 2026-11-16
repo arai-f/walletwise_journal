@@ -94,7 +94,7 @@ function RuleForm({
 						</button>
 						<button
 							onClick={onCancel}
-							className="text-red-500 hover:text-red-600 p-1"
+							className="text-red-500 hover:text-danger p-1"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -399,10 +399,10 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 				<button
 					onClick={handleAddNew}
 					disabled={editingCardId !== null || availableCards.length === 0}
-					className={`text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition ${
+					className={`text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition ${
 						editingCardId !== null || availableCards.length === 0
 							? "opacity-50 cursor-not-allowed" // 編集/追加中、または追加できるカードがない場合は無効
-							: "hover:text-indigo-700"
+							: "hover:text-primary-dark"
 					}`}
 				>
 					<FontAwesomeIcon icon={faPlus} /> 追加
@@ -453,7 +453,7 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 						>
 							<div className="w-full">
 								<div className="flex items-center gap-3 mb-1 ">
-									<div className="w-8 h-8 rounded bg-indigo-50 flex items-center justify-center text-indigo-500">
+									<div className="w-8 h-8 rounded bg-primary-light flex items-center justify-center text-indigo-500">
 										<FontAwesomeIcon icon={getIcon(card.icon)} />
 									</div>
 									<span className="font-bold text-neutral-900">
@@ -478,14 +478,14 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 							<div className="flex items-center gap-1 self-end sm:self-center shrink-0">
 								<button
 									onClick={() => handleEdit(card.id)}
-									className="text-indigo-600 hover:text-indigo-700 p-2 rounded-lg hover:bg-indigo-50 transition"
+									className="text-primary hover:text-primary-dark p-2 rounded-lg hover:bg-primary-light transition"
 									title="編集"
 								>
 									<FontAwesomeIcon icon={faPen} className="text-sm" />
 								</button>
 								<button
 									onClick={() => handleDelete(card.id)}
-									className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+									className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
 									title="削除"
 								>
 									<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

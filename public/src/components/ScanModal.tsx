@@ -316,7 +316,7 @@ export default function ScanModal({
 
 							<div className="grow overflow-y-auto bg-white">
 								{transactions.length === 0 && (
-									<div className="text-center py-8 px-4 mx-4 mt-4 bg-red-50 rounded-xl border border-red-100 text-red-600 animate-pulse">
+									<div className="text-center py-8 px-4 mx-4 mt-4 bg-red-50 rounded-xl border border-danger-light text-danger animate-pulse">
 										<div className="mb-2 text-2xl">
 											<FontAwesomeIcon icon={faExclamationCircle} />
 										</div>
