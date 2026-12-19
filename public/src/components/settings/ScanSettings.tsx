@@ -247,7 +247,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					<div className="flex items-center gap-2 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
 						<input
 							type="text"
-							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
+							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
 							placeholder="除外するキーワード"
 							value={newKeyword}
 							onChange={(e) => setNewKeyword(e.target.value)}
@@ -261,14 +261,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						/>
 						<button
 							onClick={handleAddKeyword}
-							className="text-emerald-600 hover:text-emerald-700 p-1"
+							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
 							title="保存"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={handleCancel}
-							className="text-red-500 hover:text-danger p-1"
+							className="text-red-500 hover:text-danger p-2 rounded-lg"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -318,7 +318,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 
 				{activeForm === "addRule" && (
 					<div className="flex flex-wrap sm:flex-nowrap items-end gap-3 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
-						<div className="w-52 shrink-0">
+						<div className="w-full sm:w-52 shrink-0">
 							<label className="block mb-1 text-xs font-medium text-neutral-600">
 								キーワード
 							</label>
@@ -337,7 +337,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 								autoFocus
 							/>
 						</div>
-						<div className="grow">
+						<div className="grow w-full sm:w-auto">
 							<label className="block mb-1 text-xs font-medium text-neutral-600">
 								分類先
 							</label>
@@ -366,14 +366,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						<div className="flex items-center gap-1 shrink-0">
 							<button
 								onClick={handleSaveRule}
-								className="text-emerald-600 hover:text-emerald-700 p-1"
+								className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
 								title="保存"
 							>
 								<FontAwesomeIcon icon={faCheck} />
 							</button>
 							<button
 								onClick={handleCancel}
-								className="text-red-500 hover:text-danger p-1"
+								className="text-red-500 hover:text-danger p-2 rounded-lg"
 								title="キャンセル"
 							>
 								<FontAwesomeIcon icon={faTimes} />
@@ -440,14 +440,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 									<div className="flex items-center gap-1 shrink-0">
 										<button
 											onClick={handleSaveRule}
-											className="text-emerald-600 hover:text-emerald-700 p-1"
+											className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
 											title="保存"
 										>
 											<FontAwesomeIcon icon={faCheck} />
 										</button>
 										<button
 											onClick={handleCancel}
-											className="text-red-500 hover:text-danger p-1"
+											className="text-red-500 hover:text-danger p-2 rounded-lg"
 											title="キャンセル"
 										>
 											<FontAwesomeIcon icon={faTimes} />

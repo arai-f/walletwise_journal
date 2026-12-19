@@ -134,7 +134,7 @@ export default function IconPicker({
 				<div className="p-4 border-t border-neutral-200 flex justify-end">
 					<button
 						onClick={onClose}
-						className="px-4 py-2 bg-neutral-100 rounded-lg hover:bg-neutral-200 text-sm font-bold text-neutral-700"
+						className="px-4 py-1.5 bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg text-sm font-bold text-neutral-700 transition"
 					>
 						キャンセル
 					</button>

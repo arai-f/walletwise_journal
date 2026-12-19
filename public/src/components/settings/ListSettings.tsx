@@ -1,6 +1,6 @@
 import {
-	faBars,
 	faCheck,
+	faGripVertical,
 	faLock,
 	faPen,
 	faPlus,
@@ -319,7 +319,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 							type="text"
 							value={newItemName}
 							onChange={(e) => setNewItemName(e.target.value)}
-							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
+							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
 							placeholder={`新しい${title}名`}
 							autoFocus
 							onCompositionStart={handleCompositionStart}
@@ -331,13 +331,13 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 						/>
 						<button
 							onClick={handleAddItem}
-							className="text-emerald-600 hover:text-emerald-700 p-1"
+							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={handleCancelAction}
-							className="text-red-500 hover:text-danger p-1"
+							className="text-red-500 hover:text-danger p-2 rounded-lg"
 						>
 							<FontAwesomeIcon icon={faTimes} />
 						</button>
@@ -516,8 +516,8 @@ function ListItem({
 			data-id={item.id}
 		>
 			<div className="flex items-center grow min-w-0">
-				<div className="handle p-2 mr-2 rounded transition -ml-2 cursor-grab active:cursor-grabbing text-neutral-300 hover:text-neutral-500">
-					<FontAwesomeIcon icon={faBars} />
+				<div className="handle p-2 mr-2 rounded transition -ml-2 cursor-move text-neutral-500 hover:text-neutral-700">
+					<FontAwesomeIcon icon={faGripVertical} />
 				</div>
 
 				{itemType === "account" && (
@@ -536,7 +536,7 @@ function ListItem({
 								type="text"
 								value={editName}
 								onChange={(e) => setEditName(e.target.value)}
-								className="w-full border border-neutral-300 rounded px-2 h-8 text-base text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
+								className="w-full border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
 								onCompositionStart={handleCompositionStart}
 								onCompositionEnd={handleCompositionEnd}
 								onKeyDown={(e) => {
@@ -555,7 +555,7 @@ function ListItem({
 								}}
 								autoFocus
 							/>
-							<button onClick={handleSave} className="text-emerald-600 p-1">
+							<button onClick={handleSave} className="text-emerald-600 p-2 rounded-lg">
 								<FontAwesomeIcon icon={faCheck} />
 							</button>
 						</div>
@@ -675,7 +675,7 @@ function BalanceAdjustItem({
 					</div>
 					<input
 						type="number"
-						className="w-full border border-neutral-300 rounded-md pl-8 pr-3 h-9 text-sm text-right text-neutral-900 focus:ring-2 focus:ring-primary focus:border-primary bg-white"
+						className="w-full border border-neutral-300 rounded-lg pl-8 pr-2 h-9 text-sm text-right text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white"
 						placeholder={currentBalance.toLocaleString()}
 						value={inputVal}
 						onChange={(e) => setInputVal(e.target.value)}
@@ -683,7 +683,7 @@ function BalanceAdjustItem({
 				</div>
 				<button
 					onClick={handleAdjust}
-					className="bg-primary text-white px-4 py-1.5 rounded-md hover:bg-primary-dark shrink-0 text-sm font-bold shadow-sm"
+					className="bg-primary text-white px-4 py-1.5 rounded-lg hover:bg-primary-dark shrink-0 text-sm font-bold shadow-sm"
 				>
 					調整
 				</button>

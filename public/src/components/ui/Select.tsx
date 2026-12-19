@@ -37,7 +37,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
 				<div className="relative">
 					<select
 						ref={ref}
-						className={`h-9 w-full border border-neutral-300 rounded-lg pl-3 pr-8 py-1 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white disabled:bg-neutral-100 disabled:text-neutral-500 appearance-none cursor-pointer ${selectClassName}`}
+						className={`h-9 w-full border border-neutral-300 rounded-lg pl-2 pr-8 py-1 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed appearance-none cursor-pointer ${selectClassName}`}
 						{...props}
 					>
 						{children}

@@ -87,14 +87,14 @@ function RuleForm({
 					<div className="flex items-center gap-2">
 						<button
 							onClick={onSave}
-							className="text-emerald-600 hover:text-emerald-700 p-1"
+							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
 							title="保存"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={onCancel}
-							className="text-red-500 hover:text-danger p-1"
+							className="text-red-500 hover:text-danger p-2 rounded-lg"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />

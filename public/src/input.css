@@ -199,39 +199,43 @@ html {
 /* 3. 汎用要素スタイル                           */
 /* =============================================== */
 
-select,
-input[type="text"],
-input[type="date"],
-input[type="number"],
-textarea {
-	transition: all 0.2s ease-in-out;
-	border: 1px solid var(--color-neutral-300);
-	color: var(--color-neutral-900);
-	background-color: white;
-}
+@layer base {
+	select,
+	input[type="text"],
+	input[type="date"],
+	input[type="number"],
+	input[type="tel"],
+	textarea {
+		transition: all 0.2s ease-in-out;
+		border: 1px solid var(--color-neutral-300);
+		color: var(--color-neutral-900);
+		background-color: white;
+	}
 
-select:focus,
-input[type="text"]:focus,
-input[type="date"]:focus,
-input[type="number"]:focus,
-textarea:focus {
-	outline: none;
-	border-color: var(--color-primary);
-	box-shadow: 0 0 0 3px var(--color-primary-ring);
-}
+	select:focus,
+	input[type="text"]:focus,
+	input[type="date"]:focus,
+	input[type="number"]:focus,
+	input[type="tel"]:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px var(--color-primary-ring);
+	}
 
-select:disabled {
-	background-color: var(--color-neutral-200);
-	cursor: not-allowed;
-	opacity: 0.7;
-}
+	select:disabled {
+		background-color: var(--color-neutral-100);
+		color: var(--color-neutral-400);
+		cursor: not-allowed;
+	}
 
-input[type="date"] {
-	-webkit-appearance: none;
-	appearance: none;
-}
-input[type="date"]:invalid {
-	color: var(--color-neutral-400);
+	input[type="date"] {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	input[type="date"]:invalid {
+		color: var(--color-neutral-400);
+	}
 }
 
 /* =============================================== */

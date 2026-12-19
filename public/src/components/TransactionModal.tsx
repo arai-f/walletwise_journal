@@ -505,7 +505,7 @@ export default function TransactionModal({
 							type="submit"
 							variant="primary"
 							disabled={isSaving}
-							className="px-6 py-2 shadow-md hover:shadow-lg transform active:scale-95"
+							className="px-6 py-2 shadow-sm transform active:scale-95"
 						>
 							{isSaving && (
 								<FontAwesomeIcon icon={faSpinner} spin className="mr-2" />

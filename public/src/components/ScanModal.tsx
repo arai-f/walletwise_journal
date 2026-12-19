@@ -195,7 +195,7 @@ export default function ScanModal({
 						</p>
 						<button
 							onClick={handleCancelAnalysis}
-							className="mt-4 px-6 py-2 rounded-full bg-neutral-100 text-neutral-600 text-sm font-bold hover:bg-neutral-200 transition"
+							className="mt-4 px-6 py-2 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 text-sm font-bold transition"
 						>
 							キャンセル
 						</button>
@@ -423,7 +423,6 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		inputClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg px-2 w-full focus:ring-2 focus:ring-primary focus:border-primary"
 																		autoComplete="off"
 																	/>
 																</div>
@@ -431,7 +430,7 @@ export default function ScanModal({
 																	<label className="block text-[10px] font-bold text-neutral-400 mb-1">
 																		収支
 																	</label>
-																	<div className="flex bg-neutral-100 rounded-lg p-1 h-10 border border-neutral-200 w-full">
+																	<div className="flex bg-neutral-100 rounded-lg p-1 h-9 border border-neutral-200 w-full">
 																		<button
 																			type="button"
 																			onClick={() =>
@@ -485,7 +484,7 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		selectClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg w-full px-3 focus:ring-2 focus:ring-primary focus:border-primary truncate"
+																		selectClassName="truncate"
 																	>
 																		{getSortedCategories(txn.type).map((c) => (
 																			<option key={c.id} value={c.id}>
@@ -512,7 +511,7 @@ export default function ScanModal({
 																		}
 																		placeholder="0"
 																		startAdornment="¥"
-																		inputClassName="h-10 text-lg border border-neutral-200 bg-white rounded-lg w-full text-right font-medium pr-3 pl-6 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+																		inputClassName="text-right font-medium"
 																		autoComplete="off"
 																	/>
 																</div>
@@ -535,13 +534,12 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		inputClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg px-3 w-full placeholder-neutral-400 focus:ring-2 focus:ring-primary focus:border-primary"
 																		autoComplete="on"
 																	/>
 																</div>
 																<button
 																	onClick={() => handleDeleteRow(txn.id)}
-																	className="w-10 h-10 shrink-0 flex items-center justify-center text-rose-500 hover:bg-rose-100 rounded-full transition-colors"
+																	className="w-8 h-8 mb-0.5 shrink-0 flex items-center justify-center text-rose-500 hover:bg-rose-100 rounded-full transition-colors"
 																	title="削除"
 																>
 																	<FontAwesomeIcon icon={faTrashAlt} />
@@ -582,7 +580,7 @@ export default function ScanModal({
 										variant="primary"
 										onClick={handleSaveTransactions}
 										disabled={!globalAccountId || isSaving}
-										className="px-6 shadow-md"
+										className="px-6"
 									>
 										<FontAwesomeIcon icon={faCheck} className="mr-1" />
 										{isSaving ? "保存中..." : "登録"}

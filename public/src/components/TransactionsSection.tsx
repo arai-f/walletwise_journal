@@ -352,7 +352,7 @@ const TransactionsSection = ({
 							variant="secondary"
 							aria-label="フィルターをリセット"
 							onClick={onFilterReset}
-							className="whitespace-nowrap bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-800 px-4 py-2 rounded-lg transition-all text-sm font-bold flex items-center gap-2 shrink-0"
+							className="whitespace-nowrap h-9 text-sm shrink-0"
 						>
 							<FontAwesomeIcon icon={faTimes} />
 							<span>クリア</span>
