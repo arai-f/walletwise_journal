@@ -45,7 +45,7 @@ export default function TabbedListSettings<T extends ItemType = ItemType>({
 							className={`flex-1 py-3 text-sm font-medium border-b-2 transition-colors ${
 								isActive
 									? tab.activeClass
-									: "border-transparent text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
+									: "border-transparent text-neutral-600 hover:text-neutral-700 hover:bg-neutral-50"
 							}`}
 						>
 							<div className="flex items-center justify-center gap-2">

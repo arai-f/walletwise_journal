@@ -298,7 +298,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 		<div className="pb-8">
 			<div className="mb-6">
 				<div className="flex justify-between items-center px-5 py-2">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
 						{title}
 					</h3>
 					<button
@@ -331,13 +331,13 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 						/>
 						<button
 							onClick={handleAddItem}
-							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
+							className="text-success hover:text-success-dark p-2 rounded-lg"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={handleCancelAction}
-							className="text-red-500 hover:text-danger p-2 rounded-lg"
+							className="text-danger hover:text-danger-dark p-2 rounded-lg"
 						>
 							<FontAwesomeIcon icon={faTimes} />
 						</button>
@@ -368,7 +368,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 			{/* 資産口座用の残高調整セクション */}
 			{type === "asset" && (
 				<div className="mt-8">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-5 mb-2">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider px-5 mb-2">
 						残高調整
 					</h3>
 					<div className="border-t border-b border-neutral-100 bg-white">
@@ -523,7 +523,7 @@ function ListItem({
 				{itemType === "account" && (
 					<button
 						onClick={onEditIcon}
-						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-primary-light hover:bg-indigo-100 text-indigo-500"
+						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-primary-light hover:bg-indigo-100 text-primary"
 					>
 						<FontAwesomeIcon icon={getIcon((item as Account).icon)} />
 					</button>
@@ -555,7 +555,7 @@ function ListItem({
 								}}
 								autoFocus
 							/>
-							<button onClick={handleSave} className="text-emerald-600 p-2 rounded-lg">
+							<button onClick={handleSave} className="text-success hover:text-success-dark p-2 rounded-lg">
 								<FontAwesomeIcon icon={faCheck} />
 							</button>
 						</div>
@@ -580,7 +580,7 @@ function ListItem({
 				{isDeletable ? (
 					<button
 						onClick={handleDelete}
-						className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
+						className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
 						title="削除"
 					>
 						<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -661,7 +661,7 @@ function BalanceAdjustItem({
 	return (
 		<div className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 bg-white hover:bg-neutral-50 transition gap-3 sm:gap-4">
 			<div className="flex items-center gap-3">
-				<div className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-indigo-500 shrink-0">
+				<div className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary shrink-0">
 					<FontAwesomeIcon icon={getIcon(account.icon)} />
 				</div>
 				<span className="font-medium text-neutral-900 text-base">
@@ -671,7 +671,7 @@ function BalanceAdjustItem({
 			<div className="flex items-center gap-2 w-full sm:w-auto">
 				<div className="relative w-full sm:w-40">
 					<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-						<span className="text-neutral-500 text-sm">¥</span>
+						<span className="text-neutral-600 text-sm">¥</span>
 					</div>
 					<input
 						type="number"

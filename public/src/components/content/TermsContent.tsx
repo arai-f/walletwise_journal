@@ -117,7 +117,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "第3条（免責事項）",
 		icon: faShieldAlt,
-		iconColor: "text-red-500",
+		iconColor: "text-danger",
 		content: (
 			<p>
 				本サービスの利用により生じたいかなる損害についても、当方は一切の責任を負わないものとします。投資や財務に関する最終的な決定は、専門家のアドバイスを求めるなど、ユーザー自身の判断と責任において行ってください。

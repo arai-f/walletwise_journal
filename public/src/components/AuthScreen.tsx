@@ -31,7 +31,7 @@ const AuthScreen = ({ onLogin }: AuthScreenProps) => {
 							</span>{" "}
 							Journal
 						</h1>
-						<p className="text-neutral-500 text-sm mt-2">
+						<p className="text-neutral-600 text-sm mt-2">
 							あなたの資産管理をもっと賢く、もっと簡単に。
 						</p>
 					</div>
@@ -39,7 +39,7 @@ const AuthScreen = ({ onLogin }: AuthScreenProps) => {
 					<h2 className="text-xl font-bold mb-4 hidden">おかえりなさい</h2>
 					<button
 						onClick={onLogin}
-						className="bg-white text-neutral-800 font-semibold py-3 px-6 rounded-lg shadow-md border border-neutral-200 hover:bg-neutral-100 transition inline-flex items-center"
+						className="bg-white text-neutral-800 font-bold py-3 px-6 rounded-lg shadow-md border border-neutral-200 hover:bg-neutral-100 transition inline-flex items-center"
 					>
 						<img
 							src="https://www.google.com/favicon.ico"

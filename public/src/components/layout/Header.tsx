@@ -247,7 +247,7 @@ export default function Header({
 							className={`px-2 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 ${
 								activeSection === item.id
 									? "bg-neutral-100 text-primary"
-									: "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+									: "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
 							}`}
 						>
 							<FontAwesomeIcon
@@ -293,7 +293,7 @@ export default function Header({
 			<div className="flex items-center gap-2 shrink-0 ml-4">
 				<div className="text-neutral-400 text-right mr-1">
 					<div className="flex flex-col items-end leading-none">
-						<span className="text-[8px] opacity-70 scale-90 origin-right mb-0.5">
+						<span className="text-[8px] scale-90 origin-right mb-0.5">
 							{isSyncing ? "SYNCING" : "UPDATED"}
 						</span>
 						<span className="text-[10px] font-medium tabular-nums">
@@ -306,7 +306,7 @@ export default function Header({
 					onClick={onRefresh}
 					disabled={isSyncing}
 					aria-label="データを更新する"
-					className="w-10 h-10 flex items-center justify-center rounded-full text-primary bg-white shadow-sm hover:bg-primary-light transition-all active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+					className="w-10 h-10 flex items-center justify-center rounded-full text-primary bg-white shadow-sm hover:bg-primary-light transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
 					title="データを更新"
 				>
 					<FontAwesomeIcon
@@ -318,7 +318,7 @@ export default function Header({
 
 				<button
 					onClick={actions?.onOpenSettings}
-					className="w-10 h-10 hidden md:flex items-center justify-center rounded-full text-neutral-500 bg-white shadow-sm hover:bg-neutral-100 transition-all active:scale-95"
+					className="w-10 h-10 hidden md:flex items-center justify-center rounded-full text-neutral-600 bg-white shadow-sm hover:bg-neutral-100 transition-all active:scale-95"
 					title="設定"
 				>
 					<FontAwesomeIcon icon={faCog} className="text-lg" />

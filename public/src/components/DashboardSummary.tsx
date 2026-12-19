@@ -221,7 +221,7 @@ export default function DashboardSummary({
 								key={account.id}
 								className={`relative bg-white p-3 rounded-xl shadow-sm border border-neutral-100 cursor-pointer transition-all duration-200 group overflow-hidden ${
 									isActive
-										? "ring-2 ring-indigo-500 ring-offset-1"
+										? "ring-2 ring-primary ring-offset-1"
 										: "hover:shadow-md hover:border-neutral-200 hover:-translate-y-0.5"
 								}`}
 								onClick={() =>
@@ -235,7 +235,7 @@ export default function DashboardSummary({
 
 								<div className="relative z-10 flex flex-col h-full justify-between gap-0.5">
 									<div className="flex items-center justify-between mb-0.5">
-										<span className="text-xs font-bold text-neutral-500 truncate pr-2 leading-tight">
+										<span className="text-xs font-bold text-neutral-600 truncate pr-2 leading-tight">
 											{account.name}
 										</span>
 										<div

@@ -231,7 +231,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 			{/* 除外キーワード設定セクション */}
 			<div className="mb-10">
 				<div className="flex justify-between items-center px-5 py-2">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
 						除外キーワード
 					</h3>
 					<button
@@ -261,14 +261,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						/>
 						<button
 							onClick={handleAddKeyword}
-							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
+							className="text-success hover:text-success-dark p-2 rounded-lg"
 							title="保存"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={handleCancel}
-							className="text-red-500 hover:text-danger p-2 rounded-lg"
+							className="text-danger hover:text-danger-dark p-2 rounded-lg"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -285,7 +285,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							<span className="font-medium text-neutral-900">{word}</span>
 							<button
 								onClick={() => handleDeleteKeyword(word)}
-								className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
+								className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
 								title="削除"
 							>
 								<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -304,7 +304,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 			{/* 自動分類ルールセクション */}
 			<div>
 				<div className="flex justify-between items-center px-5 py-2">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
 						自動分類ルール
 					</h3>
 					<button
@@ -366,14 +366,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						<div className="flex items-center gap-1 shrink-0">
 							<button
 								onClick={handleSaveRule}
-								className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
+								className="text-success hover:text-success-dark p-2 rounded-lg"
 								title="保存"
 							>
 								<FontAwesomeIcon icon={faCheck} />
 							</button>
 							<button
 								onClick={handleCancel}
-								className="text-red-500 hover:text-danger p-2 rounded-lg"
+								className="text-danger hover:text-danger-dark p-2 rounded-lg"
 								title="キャンセル"
 							>
 								<FontAwesomeIcon icon={faTimes} />
@@ -440,14 +440,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 									<div className="flex items-center gap-1 shrink-0">
 										<button
 											onClick={handleSaveRule}
-											className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
+											className="text-success hover:text-success-dark p-2 rounded-lg"
 											title="保存"
 										>
 											<FontAwesomeIcon icon={faCheck} />
 										</button>
 										<button
 											onClick={handleCancel}
-											className="text-red-500 hover:text-danger p-2 rounded-lg"
+											className="text-danger hover:text-danger-dark p-2 rounded-lg"
 											title="キャンセル"
 										>
 											<FontAwesomeIcon icon={faTimes} />
@@ -484,7 +484,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 									</button>
 									<button
 										onClick={() => handleDeleteRule(rule.keyword)}
-										className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
+										className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
 										title="削除"
 									>
 										<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

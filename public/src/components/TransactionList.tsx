@@ -200,7 +200,7 @@ const TransactionItem = ({
 
 	if (isMasked) {
 		amountElement = (
-			<p className="font-semibold text-neutral-900 text-lg whitespace-nowrap">
+			<p className="font-bold text-neutral-900 text-lg whitespace-nowrap">
 				{formattedAmount}
 			</p>
 		);
@@ -215,7 +215,7 @@ const TransactionItem = ({
 			sign = "+";
 		}
 		amountElement = (
-			<p className={`font-semibold ${className} text-lg whitespace-nowrap`}>
+			<p className={`font-bold ${className} text-lg whitespace-nowrap`}>
 				{sign}
 				{formattedAmount}
 			</p>
@@ -226,7 +226,7 @@ const TransactionItem = ({
 		<div
 			className={`bg-white p-4 rounded-lg shadow-sm flex items-center space-x-4 transition-all duration-200 mb-2 ${
 				isDeleted
-					? "opacity-60 cursor-not-allowed"
+					? "opacity-50 cursor-not-allowed"
 					: "cursor-pointer hover-lift"
 			}`}
 			onClick={() => !isDeleted && onClick(t.id)}
@@ -279,7 +279,7 @@ const DateGroup = ({
 }: DateGroupProps) => {
 	return (
 		<div className="mb-4">
-			<h3 className="text-lg font-semibold text-neutral-600 mt-4 mb-2 sticky top-0 bg-neutral-50 py-2 z-10">
+			<h3 className="text-lg font-medium text-neutral-600 mt-4 mb-2 sticky top-0 bg-neutral-50 py-2 z-10">
 				{dateStr}
 			</h3>
 			<div className="space-y-2">
@@ -391,7 +391,7 @@ export default function TransactionList({
 			))}
 
 			{hasMore && (
-				<div className="pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-500 border-t border-neutral-200/60 mt-4">
+				<div className="pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-600 border-t border-neutral-200/60 mt-4">
 					<span>
 						全 {transactions.length} 件中 {displayLimit} 件を表示中
 					</span>

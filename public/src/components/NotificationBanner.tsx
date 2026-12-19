@@ -47,7 +47,7 @@ const NotificationBanner = () => {
 	if (!notification) return null;
 
 	const typeConfig = {
-		success: "bg-green-500",
+		success: "bg-success",
 		warning: "bg-orange-500",
 		error: "bg-danger",
 		info: "bg-primary",

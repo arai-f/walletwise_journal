@@ -37,7 +37,7 @@ export const THEME_COLORS = {
 	dangerLight: "#fee2e2",
 	neutral: {
 		text: "#374151",
-		subtext: "#6b7280",
+		subtext: "#4b5563",
 		disabled: "#9ca3af",
 		border: "#e5e7eb",
 		grid: "#e5e7eb",

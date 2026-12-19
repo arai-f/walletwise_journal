@@ -87,14 +87,14 @@ function RuleForm({
 					<div className="flex items-center gap-2">
 						<button
 							onClick={onSave}
-							className="text-emerald-600 hover:text-emerald-700 p-2 rounded-lg"
+							className="text-success hover:text-success-dark p-2 rounded-lg"
 							title="保存"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={onCancel}
-							className="text-red-500 hover:text-danger p-2 rounded-lg"
+							className="text-danger hover:text-danger-dark p-2 rounded-lg"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -136,7 +136,7 @@ function RuleForm({
 								締め日
 							</label>
 							<div className="flex items-center justify-end gap-2 grow pl-4">
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									毎月
 								</span>
 								<Input
@@ -153,7 +153,7 @@ function RuleForm({
 									min="1"
 									max="31"
 								/>
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									日
 								</span>
 							</div>
@@ -192,7 +192,7 @@ function RuleForm({
 									min="1"
 									max="31"
 								/>
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									日
 								</span>
 							</div>
@@ -453,14 +453,14 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 						>
 							<div className="w-full">
 								<div className="flex items-center gap-3 mb-1 ">
-									<div className="w-8 h-8 rounded bg-primary-light flex items-center justify-center text-indigo-500">
+									<div className="w-8 h-8 rounded bg-primary-light flex items-center justify-center text-primary">
 										<FontAwesomeIcon icon={getIcon(card.icon)} />
 									</div>
 									<span className="font-bold text-neutral-900">
 										{card.name}
 									</span>
 								</div>
-								<div className="text-xs text-neutral-500 flex flex-wrap gap-2 items-center pl-11">
+								<div className="text-xs text-neutral-600 flex flex-wrap gap-2 items-center pl-11">
 									<span>毎月{rule.closingDay}日締め</span>
 									<FontAwesomeIcon
 										icon={faArrowRight}
@@ -485,7 +485,7 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 								</button>
 								<button
 									onClick={() => handleDelete(card.id)}
-									className="text-red-500 hover:text-danger p-2 rounded-lg hover:bg-red-50 transition"
+									className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
 									title="削除"
 								>
 									<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

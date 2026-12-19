@@ -322,7 +322,7 @@ export default function AnalysisReport({
 						className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all duration-200 ${
 							viewMode === "monthly"
 								? "bg-white text-neutral-800 shadow-sm"
-								: "text-neutral-500 hover:text-neutral-700"
+								: "text-neutral-600 hover:text-neutral-700"
 						}`}
 					>
 						月次
@@ -332,7 +332,7 @@ export default function AnalysisReport({
 						className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all duration-200 ${
 							viewMode === "yearly"
 								? "bg-white text-neutral-800 shadow-sm"
-								: "text-neutral-500 hover:text-neutral-700"
+								: "text-neutral-600 hover:text-neutral-700"
 						}`}
 					>
 						年次
@@ -410,11 +410,11 @@ export default function AnalysisReport({
 													: "hover:bg-neutral-50"
 											}`}
 										>
-											<span className="text-sm font-bold text-neutral-500 group-hover:text-emerald-600 transition-colors mb-1">
+											<span className="text-sm font-bold text-neutral-600 group-hover:text-success transition-colors mb-1">
 												収入
 											</span>
-											<span className="text-xl font-bold text-emerald-600 tabular-nums tracking-tight">
-												<span className="text-lg text-emerald-500 mr-1 font-bold">
+											<span className="text-xl font-bold text-success tabular-nums tracking-tight">
+												<span className="text-lg text-success mr-1 font-bold">
 													+
 												</span>
 												{format(stats.income)}
@@ -430,11 +430,11 @@ export default function AnalysisReport({
 													: "hover:bg-neutral-50"
 											}`}
 										>
-											<span className="text-sm font-bold text-neutral-500 group-hover:text-rose-600 transition-colors mb-1">
+											<span className="text-sm font-bold text-neutral-600 group-hover:text-danger transition-colors mb-1">
 												支出
 											</span>
-											<span className="text-xl font-bold text-rose-600 tabular-nums tracking-tight">
-												<span className="text-lg text-rose-500 mr-1 font-bold">
+											<span className="text-xl font-bold text-danger tabular-nums tracking-tight">
+												<span className="text-lg text-danger mr-1 font-bold">
 													-
 												</span>
 												{format(stats.expense)}
@@ -451,11 +451,11 @@ export default function AnalysisReport({
 											</span>
 											<span
 												className={`text-2xl font-bold tabular-nums tracking-tight ${
-													stats.balance >= 0 ? "text-primary" : "text-rose-600"
+													stats.balance >= 0 ? "text-primary" : "text-danger"
 												}`}
 											>
 												{stats.balance > 0 && (
-													<span className="text-xl text-indigo-500 mr-1 font-bold">
+													<span className="text-xl text-primary mr-1 font-bold">
 														+
 													</span>
 												)}
@@ -532,7 +532,7 @@ export default function AnalysisReport({
 											<>
 												{/* 中央情報表示 */}
 												<div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0">
-													<div className="text-sm text-neutral-500 font-medium mb-0.5">
+													<div className="text-sm text-neutral-600 font-medium mb-0.5">
 														{activeItem
 															? activeItem.name
 															: activeTab === "income"
@@ -542,8 +542,8 @@ export default function AnalysisReport({
 													<div
 														className={`text-2xl md:text-3xl font-bold tracking-tight tabular-nums ${
 															activeTab === "income"
-																? "text-emerald-600"
-																: "text-rose-600"
+																? "text-success"
+																: "text-danger"
 														}`}
 													>
 														{activeItem

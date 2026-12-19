@@ -159,7 +159,7 @@ export default function BillingList({
 								<div className="text-right">
 									{bill.paidAmount > 0 ? (
 										<>
-											<p className="text-xs text-neutral-500">
+											<p className="text-xs text-neutral-600">
 												請求総額: {utils.formatCurrency(bill.amount, isMasked)}
 											</p>
 											<p className="text-xs text-success">

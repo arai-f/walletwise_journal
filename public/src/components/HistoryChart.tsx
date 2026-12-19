@@ -83,7 +83,7 @@ const CustomTooltip = ({ active, payload, label, isMasked, variant }: CustomTool
 				<div className="space-y-2">
 					{/* 総資産 */}
 					<div className="flex items-center justify-between gap-4">
-						<span className="text-neutral-500 text-xs">
+						<span className="text-neutral-600 text-xs">
 							{variant === "cockpit" ? "残高" : "総資産"}
 						</span>
 						<span
@@ -98,7 +98,7 @@ const CustomTooltip = ({ active, payload, label, isMasked, variant }: CustomTool
 							<span className="text-neutral-400 text-xs">月間収支</span>
 							<span
 								className={`font-bold tabular-nums text-sm ${
-									isPositive ? "text-emerald-600" : "text-rose-600"
+									isPositive ? "text-success" : "text-danger"
 								}`}
 							>
 								{isPositive ? "+" : ""}
