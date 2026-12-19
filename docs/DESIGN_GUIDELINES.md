@@ -124,7 +124,8 @@ HTML
 ### ドラッグハンドル (Drag Handle)
 
 - **アイコン**: `faGripVertical`（`<i class="fas fa-grip-vertical"></i>`）
-- **色**: `text-neutral-500` (常時視認可能にする) → Hover: `text-neutral-700`
+- **タッチ領域・操作性**: `w-10 h-10 flex items-center justify-center touch-none select-none`
+- **色**: `text-neutral-500` (常時視認可能にする) → Hover: `text-neutral-700`、Active: `active:text-primary active:bg-primary-light`
 - **カーソル**: `cursor-move`
 
 ### 情報の階層構造

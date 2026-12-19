@@ -112,9 +112,18 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 			sortableRef.current = new Sortable(listRef.current, {
 				animation: 150,
 				handle: ".handle",
-				ghostClass: "sortable-ghost", // ドラッグ中のプレースホルダースタイル
-				chosenClass: "sortable-chosen", // 選択されたアイテムのスタイル
+				forceFallback: true,
+				fallbackOnBody: true,
+				fallbackTolerance: 3,
+				swapThreshold: 0.65,
+				scroll: true,
+				scrollSensitivity: 60,
+				scrollSpeed: 12,
+				bubbleScroll: true,
+				ghostClass: "sortable-ghost", // ドロップ先のプレースホルダースタイル
+				chosenClass: "sortable-chosen", // 掴んだ瞬間のスタイル
 				dragClass: "sortable-drag", // ドラッグ中のアイテムのスタイル
+				fallbackClass: "sortable-fallback", // モバイル/フォールバック時の浮き上がりクローン
 				onUpdate: () => {
 					handleSort();
 				},
@@ -124,19 +133,6 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 			if (sortableRef.current) sortableRef.current.destroy();
 		};
 	}, [type]); // items 配列ではなく type のみに依存させて、無限再初期化を防ぐ。
-
-	// Sortable用のスタイルを動的に注入する副作用。
-	useEffect(() => {
-		if (!document.getElementById("sortable-styles")) {
-			const style = document.createElement("style");
-			style.id = "sortable-styles";
-			style.innerHTML = `
-                .sortable-ghost { opacity: 0.4; background: var(--color-neutral-200); }
-                .sortable-drag { background: white; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); transform: scale(1.02); }
-            `;
-			document.head.appendChild(style);
-		}
-	}, []);
 
 	// リスト項目の名前フィールド等でのエンターキーハンドリング（IME対応）
 	// onCompositionEndがonKeyDownの前に走る場合があるため、遅延を入れてフラグをクリアする
@@ -516,7 +512,10 @@ function ListItem({
 			data-id={item.id}
 		>
 			<div className="flex items-center grow min-w-0">
-				<div className="handle p-2 mr-2 rounded transition -ml-2 cursor-move text-neutral-500 hover:text-neutral-700">
+				<div
+					className="handle w-10 h-10 -ml-2.5 -my-1 mr-1 rounded-lg flex items-center justify-center shrink-0 touch-none select-none cursor-move text-neutral-500 hover:text-neutral-700 active:text-primary active:bg-primary-light transition"
+					aria-label="並び替え"
+				>
 					<FontAwesomeIcon icon={faGripVertical} />
 				</div>
 
