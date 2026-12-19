@@ -92,63 +92,69 @@ export default function SettingsMenu({
 
 	return (
 		<div className="pb-6">
-			{menuItems.map((item) => (
-				<button
-					key={item.id}
-					onClick={() => onNavigate(item.id, item.title)}
-					className="w-full text-left flex items-center py-3.5 px-5 border-b border-neutral-100 bg-white hover:bg-neutral-50 transition"
-				>
-					<div className="w-8 h-8 rounded-md bg-primary-light flex items-center justify-center text-primary mr-3 shrink-0">
-						<FontAwesomeIcon icon={item.icon} className="text-sm" />
-					</div>
-					<div className="flex flex-col">
-						<span className="text-base font-medium text-neutral-900 leading-none">
-							{item.title}
-						</span>
-						{item.desc && (
-							<span className="text-xs text-neutral-600 mt-1 leading-none">
-								{item.desc}
+			<div className="bg-white border-b border-neutral-200 divide-y divide-neutral-100">
+				{menuItems.map((item) => (
+					<button
+						key={item.id}
+						onClick={() => onNavigate(item.id, item.title)}
+						className="w-full text-left flex items-center py-3.5 px-5 bg-white hover:bg-neutral-50 transition"
+					>
+						<div className="w-8 h-8 rounded-md bg-primary-light flex items-center justify-center text-primary mr-3 shrink-0">
+							<FontAwesomeIcon icon={item.icon} className="text-sm" />
+						</div>
+						<div className="flex flex-col">
+							<span className="text-base font-medium text-neutral-900 leading-none">
+								{item.title}
 							</span>
-						)}
+							{item.desc && (
+								<span className="text-xs text-neutral-600 mt-1 leading-none">
+									{item.desc}
+								</span>
+							)}
+						</div>
+						<FontAwesomeIcon
+							icon={faChevronRight}
+							className="ml-auto text-neutral-400 text-sm"
+						/>
+					</button>
+				))}
+			</div>
+
+			<div className="h-4"></div>
+
+			<div className="bg-white border-y border-neutral-200 divide-y divide-neutral-100">
+				<button
+					onClick={openGuide}
+					className="w-full text-left flex items-center py-3.5 px-5 bg-white hover:bg-neutral-50 transition"
+				>
+					<div className="w-8 h-8 rounded-md bg-success-light flex items-center justify-center text-success mr-3 shrink-0">
+						<FontAwesomeIcon icon={faBook} className="text-sm" />
 					</div>
+					<span className="text-base font-medium text-neutral-900">
+						使い方ガイド
+					</span>
 					<FontAwesomeIcon
 						icon={faChevronRight}
 						className="ml-auto text-neutral-400 text-sm"
 					/>
 				</button>
-			))}
 
-			<div className="h-4 bg-neutral-50 border-y border-neutral-100 my-0"></div>
-
-			<button
-				onClick={openGuide}
-				className="w-full text-left flex items-center py-3.5 px-5 border-b border-neutral-100 bg-white hover:bg-neutral-50 transition"
-			>
-				<div className="w-8 h-8 rounded-md bg-success-light flex items-center justify-center text-success mr-3 shrink-0">
-					<FontAwesomeIcon icon={faBook} className="text-sm" />
-				</div>
-				<span className="text-base font-medium text-neutral-900">
-					使い方ガイド
-				</span>
-				<FontAwesomeIcon
-					icon={faChevronRight}
-					className="ml-auto text-neutral-400 text-sm"
-				/>
-			</button>
-
-			<button
-				onClick={openTerms}
-				className="w-full text-left flex items-center py-3.5 px-5 border-b border-neutral-100 bg-white hover:bg-neutral-50 transition"
-			>
-				<div className="w-8 h-8 rounded-md bg-neutral-100 flex items-center justify-center text-neutral-600 mr-3 shrink-0">
-					<FontAwesomeIcon icon={faFileAlt} className="text-sm" />
-				</div>
-				<span className="text-base font-medium text-neutral-900">利用規約</span>
-				<FontAwesomeIcon
-					icon={faChevronRight}
-					className="ml-auto text-neutral-400 text-sm"
-				/>
-			</button>
+				<button
+					onClick={openTerms}
+					className="w-full text-left flex items-center py-3.5 px-5 bg-white hover:bg-neutral-50 transition"
+				>
+					<div className="w-8 h-8 rounded-md bg-neutral-100 flex items-center justify-center text-neutral-600 mr-3 shrink-0">
+						<FontAwesomeIcon icon={faFileAlt} className="text-sm" />
+					</div>
+					<span className="text-base font-medium text-neutral-900">
+						利用規約
+					</span>
+					<FontAwesomeIcon
+						icon={faChevronRight}
+						className="ml-auto text-neutral-400 text-sm"
+					/>
+				</button>
+			</div>
 
 			<div className="px-5 pt-4">
 				{onLogout && (

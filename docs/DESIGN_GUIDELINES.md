@@ -112,8 +112,9 @@ HTML
 用途に応じて以下の2パターンを使い分ける。
 
 1. **設定画面のフラットリスト（基本）**:
-   - **セクション外枠**: `bg-white border-t border-b border-neutral-200`
-   - **各行**: `py-3 px-5 border-b border-neutral-100 last:border-0 hover:bg-neutral-50`
+   - **ページ背景**: `bg-neutral-50`
+   - **セクション外枠**: `bg-white border-y border-neutral-200 divide-y divide-neutral-100`（ヘッダー下線直下は `border-b border-neutral-200` とし、追加・編集フォームも同コンテナ内に配置して二重線を防ぐ）
+   - **各行**: `py-3 px-5 hover:bg-neutral-50`（個別の `border-b` は付けず、親の `divide-y` で区切る）
 2. **独立カード型リスト（AIインサイト等）**:
    - **背景**: `bg-neutral-50`（淡いグレー）
    - **枠線**: なし、または `border border-neutral-200`

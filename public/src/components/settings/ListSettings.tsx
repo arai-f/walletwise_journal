@@ -309,65 +309,76 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 					</button>
 				</div>
 
-				{isAdding && (
-					<div className="flex items-center gap-2 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
-						<input
-							type="text"
-							value={newItemName}
-							onChange={(e) => setNewItemName(e.target.value)}
-							className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-							placeholder={`新しい${title}名`}
-							autoFocus
-							onCompositionStart={handleCompositionStart}
-							onCompositionEnd={handleCompositionEnd}
-							onKeyDown={(e) => {
-								if (e.key === "Escape") handleCancelAction();
-								handleKeyDownSafe(e, handleAddItem);
-							}}
-						/>
-						<button
-							onClick={handleAddItem}
-							className="text-success hover:text-success-dark p-2 rounded-lg"
+				<div className="border-y border-neutral-200 bg-white">
+					{isAdding && (
+						<div
+							className={`flex items-center gap-2 px-5 py-3 bg-neutral-50 animate-fade-in ${
+								items.length > 0 ? "border-b border-neutral-100" : ""
+							}`}
 						>
-							<FontAwesomeIcon icon={faCheck} />
-						</button>
-						<button
-							onClick={handleCancelAction}
-							className="text-danger hover:text-danger-dark p-2 rounded-lg"
-						>
-							<FontAwesomeIcon icon={faTimes} />
-						</button>
-					</div>
-				)}
+							<input
+								type="text"
+								value={newItemName}
+								onChange={(e) => setNewItemName(e.target.value)}
+								className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+								placeholder={`新しい${title}名`}
+								autoFocus
+								onCompositionStart={handleCompositionStart}
+								onCompositionEnd={handleCompositionEnd}
+								onKeyDown={(e) => {
+									if (e.key === "Escape") handleCancelAction();
+									handleKeyDownSafe(e, handleAddItem);
+								}}
+							/>
+							<button
+								onClick={handleAddItem}
+								className="text-success hover:text-success-dark p-2 rounded-lg"
+							>
+								<FontAwesomeIcon icon={faCheck} />
+							</button>
+							<button
+								onClick={handleCancelAction}
+								className="text-danger hover:text-danger-dark p-2 rounded-lg"
+							>
+								<FontAwesomeIcon icon={faTimes} />
+							</button>
+						</div>
+					)}
 
-				<div
-					ref={listRef}
-					className="border-t border-b border-neutral-200 bg-white"
-				>
-					{items.map((item) => (
-						<ListItem
-							key={item.id}
-							item={item}
-							type={type}
-							isEditing={editingId === item.id}
-							reloadList={loadItems}
-							onStartEdit={handleStartEdit}
-							onSaveEdit={handleSaveEdit}
-							onCancelEdit={handleCancelAction}
-							balances={balances}
-							onEditIcon={() => openIconPicker(item)}
-						/>
-					))}
+					<div
+						ref={listRef}
+						className={items.length > 0 ? "divide-y divide-neutral-100" : ""}
+					>
+						{items.map((item) => (
+							<ListItem
+								key={item.id}
+								item={item}
+								type={type}
+								isEditing={editingId === item.id}
+								reloadList={loadItems}
+								onStartEdit={handleStartEdit}
+								onSaveEdit={handleSaveEdit}
+								onCancelEdit={handleCancelAction}
+								balances={balances}
+								onEditIcon={() => openIconPicker(item)}
+							/>
+						))}
+					</div>
+					{items.length === 0 && !isAdding && (
+						<p className="text-sm text-neutral-400 text-center py-6">
+							設定なし
+						</p>
+					)}
 				</div>
 			</div>
 
 			{/* 資産口座用の残高調整セクション */}
-			{type === "asset" && (
+			{type === "asset" && items.length > 0 && (
 				<div className="mt-8">
 					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider px-5 mb-2">
 						残高調整
 					</h3>
-					<div className="border-t border-b border-neutral-200 bg-white">
+					<div className="border-y border-neutral-200 bg-white divide-y divide-neutral-100">
 						{items.map((account) => (
 							<BalanceAdjustItem
 								key={account.id}
@@ -508,7 +519,7 @@ function ListItem({
 
 	return (
 		<div
-			className="flex items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 bg-white group hover:bg-neutral-50 transition"
+			className="flex items-center justify-between py-3 px-5 bg-white group hover:bg-neutral-50 transition"
 			data-id={item.id}
 		>
 			<div className="flex items-center grow min-w-0">
@@ -658,7 +669,7 @@ function BalanceAdjustItem({
 	};
 
 	return (
-		<div className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 bg-white hover:bg-neutral-50 transition gap-3 sm:gap-4">
+		<div className="flex flex-col sm:flex-row sm:items-center justify-between py-3 px-5 bg-white hover:bg-neutral-50 transition gap-3 sm:gap-4">
 			<div className="flex items-center gap-3">
 				<div className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary shrink-0">
 					<FontAwesomeIcon icon={getIcon(account.icon)} />

@@ -78,7 +78,7 @@ function RuleForm({
 	const isAdding = mode === "add";
 
 	return (
-		<div className="border-y border-neutral-100 bg-neutral-50 animate-fade-in">
+		<div className="bg-neutral-50 animate-fade-in">
 			<div className="p-5">
 				<div className="flex justify-between items-center mb-3">
 					<h4 className="font-bold text-neutral-900 text-sm">
@@ -409,20 +409,19 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 				</button>
 			</div>
 
-			{editingCardId === "new" && (
-				<RuleForm
-					mode="add"
-					formData={formData}
-					onFormChange={setFormData}
-					onSave={handleSave}
-					onCancel={() => setEditingCardId(null)}
-					availableCards={availableCards}
-					assetAccounts={assetAccounts}
-				/>
-			)}
-
 			{/* ルール一覧 */}
-			<div className="bg-white border-t border-b border-neutral-200">
+			<div className="bg-white border-y border-neutral-200 divide-y divide-neutral-100">
+				{editingCardId === "new" && (
+					<RuleForm
+						mode="add"
+						formData={formData}
+						onFormChange={setFormData}
+						onSave={handleSave}
+						onCancel={() => setEditingCardId(null)}
+						availableCards={availableCards}
+						assetAccounts={assetAccounts}
+					/>
+				)}
 				{configuredCards.map((card) => {
 					const rule = rules[card.id];
 					const paymentAccount = accounts.find(
@@ -449,7 +448,7 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 					return (
 						<div
 							key={card.id}
-							className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-3 px-5 border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition group"
+							className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-3 px-5 hover:bg-neutral-50 transition group"
 						>
 							<div className="w-full">
 								<div className="flex items-center gap-3 mb-1 ">

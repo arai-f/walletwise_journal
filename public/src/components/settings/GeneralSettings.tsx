@@ -92,7 +92,8 @@ export default function GeneralSettings({
 	};
 
 	return (
-		<div className="divide-y divide-neutral-100">
+		<div className="pb-6">
+			<div className="bg-white border-b border-neutral-200 divide-y divide-neutral-100">
 			{/* 表示期間設定 */}
 			<div className="p-5">
 				<h3 className="font-bold text-neutral-900 text-sm mb-1">
@@ -156,6 +157,7 @@ export default function GeneralSettings({
 						aria-label="プッシュ通知の有効化"
 					/>
 				</div>
+			</div>
 			</div>
 		</div>
 	);
