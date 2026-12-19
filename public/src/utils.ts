@@ -27,6 +27,7 @@ export const SYSTEM_BALANCE_ADJUSTMENT_CATEGORY_ID =
  * Chart.jsなどのJS側で描画するUIコンポーネントの色を一元管理する。
  */
 export const THEME_COLORS = {
+	white: "#ffffff",
 	primary: "#4f46e5",
 	primaryLight: "#eef2ff",
 	primaryRing: "rgba(79, 70, 229, 0.2)",
@@ -40,6 +41,7 @@ export const THEME_COLORS = {
 		disabled: "#9ca3af",
 		border: "#e5e7eb",
 		grid: "#e5e7eb",
+		gridLight: "#f3f4f6",
 		bg: "#f9fafb",
 	},
 };

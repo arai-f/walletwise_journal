@@ -106,17 +106,6 @@ export default function IconPicker({
 		window.addEventListener("keydown", handleKeyDown, true);
 		return () => window.removeEventListener("keydown", handleKeyDown, true);
 	}, [isOpen, onClose]);
-	useEffect(() => {
-		const handleKeyDown = (e) => {
-			if (!isOpen) return;
-			if (e.key === "Escape") {
-				e.stopPropagation();
-				onClose();
-			}
-		};
-		window.addEventListener("keydown", handleKeyDown, true);
-		return () => window.removeEventListener("keydown", handleKeyDown, true);
-	}, [isOpen, onClose]);
 
 	if (!isOpen) return null;
 

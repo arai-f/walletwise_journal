@@ -324,7 +324,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							</label>
 							<Input
 								type="text"
-								className="w-full h-9"
+								className="w-full"
 								placeholder="例: スーパー, コンビニ"
 								value={newRuleKeyword}
 								onChange={(e) => setNewRuleKeyword(e.target.value)}
@@ -342,7 +342,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 								分類先
 							</label>
 							<Select
-								className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+								className="w-full"
 								value={newRuleCategory}
 								onChange={(e) => setNewRuleCategory(e.target.value)}
 							>
@@ -399,7 +399,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 										</label>
 										<Input
 											type="text"
-											className="w-full h-9"
+											className="w-full"
 											value={newRuleKeyword}
 											onChange={(e) => setNewRuleKeyword(e.target.value)}
 											onCompositionStart={handleCompositionStart}
@@ -416,7 +416,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 											分類先
 										</label>
 										<Select
-											className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+											className="w-full"
 											value={newRuleCategory}
 											onChange={(e) => setNewRuleCategory(e.target.value)}
 										>

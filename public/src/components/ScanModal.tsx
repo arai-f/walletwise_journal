@@ -423,8 +423,7 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		// border-neutral-200 を使用して標準的な見た目に
-																		inputClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg px-2 w-full focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+																		inputClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg px-2 w-full focus:ring-2 focus:ring-primary focus:border-primary"
 																		autoComplete="off"
 																	/>
 																</div>
@@ -486,7 +485,7 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		selectClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg w-full px-3 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 truncate"
+																		selectClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg w-full px-3 focus:ring-2 focus:ring-primary focus:border-primary truncate"
 																	>
 																		{getSortedCategories(txn.type).map((c) => (
 																			<option key={c.id} value={c.id}>
@@ -536,7 +535,7 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		inputClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg px-3 w-full placeholder-neutral-400 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+																		inputClassName="h-10 text-sm border border-neutral-300 bg-white rounded-lg px-3 w-full placeholder-neutral-400 focus:ring-2 focus:ring-primary focus:border-primary"
 																		autoComplete="on"
 																	/>
 																</div>

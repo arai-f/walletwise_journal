@@ -359,7 +359,7 @@ export default function AnalysisReport({
 												name="analysisMonth"
 												value={selectedMonth}
 												onChange={handleMonthChange}
-												className="w-36 md:w-40 text-sm"
+												className="w-36 md:w-40"
 												aria-label="収支レポートの表示月"
 											>
 												{availableMonths.length > 0 ? (
@@ -380,7 +380,7 @@ export default function AnalysisReport({
 												name="analysisYear"
 												value={selectedYear}
 												onChange={handleYearChange}
-												className="w-36 md:w-40 text-sm"
+												className="w-36 md:w-40"
 												aria-label="収支レポートの表示年"
 											>
 												{yearOptions.map((y) => (
@@ -484,7 +484,7 @@ export default function AnalysisReport({
 													name="analysisMonth"
 													value={selectedMonth}
 													onChange={handleMonthChange}
-													className="w-36 md:w-40 text-sm"
+													className="w-36 md:w-40"
 													aria-label="収支レポートの表示月"
 												>
 													{availableMonths.length > 0 ? (
@@ -505,7 +505,7 @@ export default function AnalysisReport({
 													name="analysisYear"
 													value={selectedYear}
 													onChange={handleYearChange}
-													className="w-36 md:w-40 text-sm"
+													className="w-36 md:w-40"
 													aria-label="収支レポートの表示年"
 												>
 													{yearOptions.map((y) => (
@@ -602,7 +602,9 @@ export default function AnalysisReport({
 																				? 1
 																				: 0.3,
 																		stroke:
-																			activeIndex === index ? "#fff" : "none",
+																			activeIndex === index
+																				? utils.THEME_COLORS.white
+																				: "none",
 																		strokeWidth: activeIndex === index ? 2 : 0,
 																		filter:
 																			activeIndex === index

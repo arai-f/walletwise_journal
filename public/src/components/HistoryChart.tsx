@@ -184,8 +184,10 @@ export default function HistoryChart({
 		);
 	}
 
-	const strokeColor = isCockpit ? "#ffffff" : THEME_COLORS.primary;
-	const gridColor = isCockpit ? "rgba(255,255,255,0.1)" : "#f3f4f6";
+	const strokeColor = isCockpit ? THEME_COLORS.white : THEME_COLORS.primary;
+	const gridColor = isCockpit
+		? "rgba(255,255,255,0.1)"
+		: THEME_COLORS.neutral.gridLight;
 	const textColor = isCockpit ? "rgba(255,255,255,0.6)" : THEME_COLORS.neutral.subtext;
 
 	// コンテナとチャートのクラス定義
@@ -323,7 +325,7 @@ export default function HistoryChart({
 									activeDot={{
 										r: 6,
 										strokeWidth: 2,
-										stroke: "#fff",
+										stroke: THEME_COLORS.white,
 										fill: strokeColor,
 									}}
 									animationDuration={800}

@@ -536,7 +536,7 @@ function ListItem({
 								type="text"
 								value={editName}
 								onChange={(e) => setEditName(e.target.value)}
-								className="w-full border border-neutral-300 rounded px-2 h-8 text-base text-neutral-900 bg-white"
+								className="w-full border border-neutral-300 rounded px-2 h-8 text-base text-neutral-900 bg-white focus:ring-2 focus:ring-primary focus:border-primary"
 								onCompositionStart={handleCompositionStart}
 								onCompositionEnd={handleCompositionEnd}
 								onKeyDown={(e) => {
@@ -675,7 +675,7 @@ function BalanceAdjustItem({
 					</div>
 					<input
 						type="number"
-						className="w-full border-neutral-200 rounded-md pl-8 pr-3 h-9 text-sm text-right text-neutral-900 focus:ring-2 focus:ring-primary focus:border-primary bg-neutral-50"
+						className="w-full border border-neutral-300 rounded-md pl-8 pr-3 h-9 text-sm text-right text-neutral-900 focus:ring-2 focus:ring-primary focus:border-primary bg-white"
 						placeholder={currentBalance.toLocaleString()}
 						value={inputVal}
 						onChange={(e) => setInputVal(e.target.value)}
