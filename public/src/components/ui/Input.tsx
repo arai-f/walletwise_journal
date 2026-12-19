@@ -49,16 +49,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 				)}
 				<div className="relative">
 					{startAdornment && (
-						<div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 flex items-center pointer-events-none">
+						<div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600 flex items-center pointer-events-none">
 							{startAdornment}
 						</div>
 					)}
 					<input
 						ref={ref}
 						type={type}
-						className={`h-9 w-full border border-neutral-300 rounded-lg px-3 ${
+						className={`h-9 w-full border border-neutral-300 rounded-lg px-2 ${
 							startAdornment ? "pl-8" : ""
-						} text-sm text-neutral-900 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-white placeholder-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-500 transition-shadow ${inputClassName}`}
+						} text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white placeholder-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed transition-shadow ${inputClassName}`}
 						{...props}
 					/>
 				</div>

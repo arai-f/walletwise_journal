@@ -106,28 +106,17 @@ export default function IconPicker({
 		window.addEventListener("keydown", handleKeyDown, true);
 		return () => window.removeEventListener("keydown", handleKeyDown, true);
 	}, [isOpen, onClose]);
-	useEffect(() => {
-		const handleKeyDown = (e) => {
-			if (!isOpen) return;
-			if (e.key === "Escape") {
-				e.stopPropagation();
-				onClose();
-			}
-		};
-		window.addEventListener("keydown", handleKeyDown, true);
-		return () => window.removeEventListener("keydown", handleKeyDown, true);
-	}, [isOpen, onClose]);
 
 	if (!isOpen) return null;
 
 	return (
 		<div
-			className="fixed inset-0 modal-overlay z-60 flex justify-center items-center p-4 bg-black/50"
+			className="fixed inset-0 modal-overlay z-60 flex justify-center items-center p-4"
 			onClick={(e) => {
 				if (e.target === e.currentTarget) onClose();
 			}}
 		>
-			<div className="bg-white rounded-lg shadow-xl w-full max-w-lg">
+			<div className="bg-white rounded-2xl shadow-xl w-full max-w-lg">
 				<div className="p-4 border-b border-neutral-200">
 					<h3 className="font-bold text-lg text-neutral-900">アイコンを選択</h3>
 				</div>
@@ -145,7 +134,7 @@ export default function IconPicker({
 				<div className="p-4 border-t border-neutral-200 flex justify-end">
 					<button
 						onClick={onClose}
-						className="px-4 py-2 bg-neutral-100 rounded-lg hover:bg-neutral-200 text-sm font-bold text-neutral-700"
+						className="px-4 py-1.5 bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg text-sm font-bold text-neutral-700 transition"
 					>
 						キャンセル
 					</button>

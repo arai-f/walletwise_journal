@@ -61,14 +61,14 @@ const TermsModal: FC<TermsModalProps> = ({
 				<div className="px-5 py-3 pb-safe-area md:pb-3 bg-white border-t border-neutral-200 flex justify-end gap-3 shrink-0 md:rounded-b-2xl">
 					<button
 						onClick={onDisagree}
-						className="px-4 py-2 text-sm font-bold text-neutral-600 hover:text-neutral-800 transition cursor-pointer"
+						className="px-4 py-2 text-sm font-bold bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 rounded-lg transition cursor-pointer"
 					>
 						同意しない
 					</button>
 					<button
 						id="terms-agree-btn"
 						onClick={onAgree}
-						className="px-5 py-2 text-sm font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm transition cursor-pointer"
+						className="px-5 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-primary-dark shadow-sm transition cursor-pointer"
 					>
 						同意する
 					</button>

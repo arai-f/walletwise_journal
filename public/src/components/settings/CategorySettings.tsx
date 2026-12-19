@@ -12,7 +12,7 @@ const CATEGORY_TABS: TabItem<"expense" | "income">[] = [
 		type: "income",
 		label: "収入カテゴリ",
 		icon: faCoins,
-		activeClass: "border-emerald-500 text-emerald-600",
+		activeClass: "border-success text-success",
 	},
 ];
 

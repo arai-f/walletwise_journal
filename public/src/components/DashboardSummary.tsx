@@ -219,10 +219,10 @@ export default function DashboardSummary({
 						return (
 							<div
 								key={account.id}
-								className={`relative bg-white p-3 rounded-xl shadow-sm border border-neutral-100 cursor-pointer transition-all duration-200 group overflow-hidden ${
+								className={`relative bg-white p-3 rounded-xl shadow-sm border border-neutral-200 cursor-pointer transition-all duration-200 group overflow-hidden ${
 									isActive
-										? "ring-2 ring-indigo-500 ring-offset-1"
-										: "hover:shadow-md hover:border-neutral-200 hover:-translate-y-0.5"
+										? "ring-2 ring-primary ring-offset-1"
+										: "hover:shadow-md hover:border-neutral-300 hover:-translate-y-0.5"
 								}`}
 								onClick={() =>
 									setSelectedAccountId(isActive ? null : account.id)
@@ -235,11 +235,11 @@ export default function DashboardSummary({
 
 								<div className="relative z-10 flex flex-col h-full justify-between gap-0.5">
 									<div className="flex items-center justify-between mb-0.5">
-										<span className="text-xs font-bold text-neutral-500 truncate pr-2 leading-tight">
+										<span className="text-xs font-bold text-neutral-600 truncate pr-2 leading-tight">
 											{account.name}
 										</span>
 										<div
-											className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${isActive ? "bg-indigo-600 text-white" : "bg-neutral-50 text-neutral-400 group-hover:bg-indigo-50 group-hover:text-indigo-600"}`}
+											className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${isActive ? "bg-primary text-white" : "bg-neutral-50 text-neutral-400 group-hover:bg-primary-light group-hover:text-primary"}`}
 										>
 											<FontAwesomeIcon
 												icon={getIcon(account.icon)}

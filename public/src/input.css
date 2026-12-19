@@ -22,17 +22,6 @@
 		U+0041-005A, U+0061-007A;
 	src: url("../fonts/inter-v20-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* Inter SemiBold (ラテン) */
-@font-face {
-	font-display: swap; /* font-displayの詳細はMDNを参照する */
-	font-family: "Inter";
-	font-style: normal;
-	font-weight: 600;
-	unicode-range:
-		U+0030-0039, U+0025, U+002C, U+002E, U+002D, U+002B, U+0024, U+00A5,
-		U+0041-005A, U+0061-007A;
-	src: url("../fonts/inter-v20-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-}
 /* Inter Bold (ラテン) */
 @font-face {
 	font-display: swap; /* font-displayの詳細はMDNを参照する */
@@ -75,12 +64,17 @@
 	/* --- Success (成功・収入: 緑系) --- */
 	--color-success: #16a34a; /* Green-600 */
 	--color-success-dark: #15803d; /* Green-700 */
-	--color-success-light: #dcfce7; /* Green-100 */
+	--color-success-light: #f0fdf4; /* Green-50 */
 
-	/* --- Danger (警告・支出・削除: 赤系) --- */
+	/* --- Warning (注意・警告: オレンジ系) --- */
+	--color-warning: #f97316; /* Orange-500 */
+	--color-warning-dark: #ea580c; /* Orange-600 */
+	--color-warning-light: #fff7ed; /* Orange-50 */
+
+	/* --- Danger (危険・支出・削除: 赤系) --- */
 	--color-danger: #dc2626; /* Red-600 */
 	--color-danger-dark: #b91c1c; /* Red-700 */
-	--color-danger-light: #fee2e2; /* Red-100 */
+	--color-danger-light: #fef2f2; /* Red-50 */
 
 	/* --- Neutral (無彩色: グレー系) --- */
 	--color-neutral-50: #f9fafb;
@@ -193,62 +187,54 @@ html {
 			0 10px 15px -3px rgba(0, 0, 0, 0.08),
 			0 4px 6px -2px rgba(0, 0, 0, 0.04);
 	}
-
-	#refresh-data-button:hover {
-		color: var(--color-primary);
-	}
 }
 
 /* =============================================== */
 /* 3. 汎用要素スタイル                           */
 /* =============================================== */
 
-select,
-input[type="text"],
-input[type="date"],
-input[type="number"],
-textarea {
-	transition: all 0.2s ease-in-out;
-	border: 1px solid var(--color-neutral-300);
-	color: var(--color-neutral-900);
-	background-color: white;
-}
+@layer base {
+	select,
+	input[type="text"],
+	input[type="date"],
+	input[type="number"],
+	input[type="tel"],
+	textarea {
+		transition: all 0.2s ease-in-out;
+		border: 1px solid var(--color-neutral-300);
+		color: var(--color-neutral-900);
+		background-color: white;
+	}
 
-select:focus,
-input[type="text"]:focus,
-input[type="date"]:focus,
-input[type="number"]:focus,
-textarea:focus {
-	outline: none;
-	border-color: var(--color-primary);
-	box-shadow: 0 0 0 3px var(--color-primary-ring);
-}
+	select:focus,
+	input[type="text"]:focus,
+	input[type="date"]:focus,
+	input[type="number"]:focus,
+	input[type="tel"]:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px var(--color-primary-ring);
+	}
 
-select:disabled {
-	background-color: var(--color-neutral-200);
-	cursor: not-allowed;
-	opacity: 0.7;
-}
+	select:disabled {
+		background-color: var(--color-neutral-100);
+		color: var(--color-neutral-400);
+		cursor: not-allowed;
+	}
 
-input[type="date"] {
-	-webkit-appearance: none;
-	appearance: none;
-}
-input[type="date"]:invalid {
-	color: var(--color-neutral-400);
+	input[type="date"] {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	input[type="date"]:invalid {
+		color: var(--color-neutral-400);
+	}
 }
 
 /* =============================================== */
 /* 4. コンポーネントスタイル                       */
 /* =============================================== */
-
-.menu-link-active {
-	background-color: var(--color-primary-light);
-	color: var(--color-primary);
-	font-weight: 600;
-	border-left: 4px solid var(--color-primary);
-	padding-left: calc(1.5rem - 4px);
-}
 
 .ai-rainbow-btn {
 	position: relative;
@@ -299,12 +285,6 @@ input[type="date"]:invalid {
 	-webkit-user-select: none;
 	-ms-user-select: none;
 	user-select: none;
-}
-
-.scroll-hint-wrapper {
-	position: relative;
-	width: 100%;
-	overflow: hidden;
 }
 
 /* =============================================== */
@@ -373,4 +353,26 @@ input[type="date"]:invalid {
 
 .recharts-tooltip-cursor {
 	outline: none !important;
+}
+
+.sortable-chosen {
+	background-color: var(--color-primary-light) !important;
+}
+
+.sortable-ghost {
+	opacity: 0.4;
+	background-color: var(--color-primary-light) !important;
+	border: 1px dashed var(--color-primary) !important;
+}
+
+.sortable-drag,
+.sortable-fallback {
+	opacity: 1 !important;
+	z-index: 9999 !important;
+	background-color: white !important;
+	border: 1px solid var(--color-primary) !important;
+	border-radius: 0.5rem;
+	box-shadow:
+		0 10px 25px -5px rgba(0, 0, 0, 0.15),
+		0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }

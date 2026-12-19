@@ -301,11 +301,11 @@ const GuideContent: FC<GuideContentProps> = ({
 									<div className="flex-1 space-y-1.5">
 										<div className="flex justify-between items-center">
 											<div className="h-2 w-8 bg-neutral-200 rounded-full" />
-											<div className="h-2.5 w-14 bg-success-light rounded-full" />
+											<div className="h-2.5 w-14 bg-success/20 rounded-full" />
 										</div>
 										<div className="flex justify-between items-center">
 											<div className="h-2 w-8 bg-neutral-200 rounded-full" />
-											<div className="h-2.5 w-12 bg-danger-light rounded-full" />
+											<div className="h-2.5 w-12 bg-danger/20 rounded-full" />
 										</div>
 										<div className="border-b border-neutral-200 my-1" />
 										<div className="flex items-center gap-1.5 pt-0.5">

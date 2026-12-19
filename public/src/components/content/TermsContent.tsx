@@ -21,7 +21,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "はじめに",
 		icon: faFileSignature,
-		iconColor: "text-indigo-600",
+		iconColor: "text-primary",
 		content: (
 			<p>
 				本利用規約（以下、「本規約」といいます。）は、WalletWise
@@ -59,7 +59,7 @@ const SECTIONS: TermsSection[] = [
 								href="https://policies.google.com/privacy"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-indigo-600 hover:underline"
+								className="text-primary hover:underline"
 							>
 								プライバシーポリシー
 							</a>
@@ -117,7 +117,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "第3条（免責事項）",
 		icon: faShieldAlt,
-		iconColor: "text-red-500",
+		iconColor: "text-danger",
 		content: (
 			<p>
 				本サービスの利用により生じたいかなる損害についても、当方は一切の責任を負わないものとします。投資や財務に関する最終的な決定は、専門家のアドバイスを求めるなど、ユーザー自身の判断と責任において行ってください。
@@ -127,7 +127,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "第4条（規約の変更）",
 		icon: faSyncAlt,
-		iconColor: "text-green-600",
+		iconColor: "text-success",
 		content: (
 			<p>
 				当方は、必要と判断した場合には、ユーザーに通知することなくいつでも本規約を変更することができるものとします。変更後の規約は、本サービス上での掲示をもって効力を生じるものとします。
@@ -137,7 +137,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "第5条（ライセンスとオープンソース）",
 		icon: faCodeBranch,
-		iconColor: "text-orange-500",
+		iconColor: "text-warning",
 		content: (
 			<>
 				<p className="mb-2">
@@ -146,7 +146,7 @@ const SECTIONS: TermsSection[] = [
 						href="https://www.gnu.org/licenses/agpl-3.0.html"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-indigo-600 hover:underline mx-1"
+						className="text-primary hover:underline mx-1"
 					>
 						GNU Affero General Public License v3.0 (AGPL v3)
 					</a>
@@ -158,7 +158,7 @@ const SECTIONS: TermsSection[] = [
 						href="https://github.com/arai-f/walletwise_journal"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-indigo-600 hover:underline mx-1"
+						className="text-primary hover:underline mx-1"
 					>
 						GitHub
 					</a>

@@ -28,7 +28,7 @@ export default function Modal({
 	onClose,
 	children,
 	canClose = true,
-	className = "bg-white w-full h-full md:h-auto md:max-h-[90vh] md:max-w-lg md:rounded-2xl shadow-xl flex flex-col overflow-hidden",
+	className = "bg-white w-full h-full md:h-auto md:max-h-[90vh] md:max-w-lg rounded-none md:rounded-2xl shadow-xl flex flex-col overflow-hidden",
 	overlayClassName = "fixed inset-0 modal-overlay z-50 flex justify-center items-center p-0 md:p-4",
 	onEscape,
 }: ModalProps) {

@@ -92,13 +92,14 @@ export default function GeneralSettings({
 	};
 
 	return (
-		<div className="divide-y divide-neutral-100">
+		<div className="pb-6">
+			<div className="bg-white border-b border-neutral-200 divide-y divide-neutral-100">
 			{/* 表示期間設定 */}
 			<div className="p-5">
 				<h3 className="font-bold text-neutral-900 text-sm mb-1">
 					取引の表示期間
 				</h3>
-				<p className="text-xs text-neutral-500 mb-3">
+				<p className="text-xs text-neutral-600 mb-3">
 					一覧やグラフに初期表示する過去データの期間を設定します。
 				</p>
 				<div className="flex gap-2">
@@ -110,7 +111,7 @@ export default function GeneralSettings({
 							disabled={loading}
 							className={`flex-1 py-2 text-sm font-medium rounded-lg border transition ${
 								displayPeriod === period
-									? "bg-indigo-50 border-primary text-primary"
+									? "bg-primary-light border-primary text-primary"
 									: "border-neutral-200 text-neutral-600 hover:bg-neutral-50"
 							}`}
 						>
@@ -127,7 +128,7 @@ export default function GeneralSettings({
 						<h3 className="font-bold text-neutral-900 text-sm mb-1">
 							AIアドバイザー機能
 						</h3>
-						<p className="text-xs text-neutral-500">
+						<p className="text-xs text-neutral-600">
 							支出の傾向や節約のアドバイスをAIが自動生成します。
 						</p>
 					</div>
@@ -146,7 +147,7 @@ export default function GeneralSettings({
 						<h3 className="font-bold text-neutral-900 text-sm mb-1">
 							プッシュ通知
 						</h3>
-						<p className="text-xs text-neutral-500">
+						<p className="text-xs text-neutral-600">
 							入力忘れ防止や定期レポートの通知を受け取ります。
 						</p>
 					</div>
@@ -156,6 +157,7 @@ export default function GeneralSettings({
 						aria-label="プッシュ通知の有効化"
 					/>
 				</div>
+			</div>
 			</div>
 		</div>
 	);

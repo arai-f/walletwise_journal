@@ -322,7 +322,7 @@ export default function AnalysisReport({
 						className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all duration-200 ${
 							viewMode === "monthly"
 								? "bg-white text-neutral-800 shadow-sm"
-								: "text-neutral-500 hover:text-neutral-700"
+								: "text-neutral-600 hover:text-neutral-700"
 						}`}
 					>
 						月次
@@ -332,7 +332,7 @@ export default function AnalysisReport({
 						className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all duration-200 ${
 							viewMode === "yearly"
 								? "bg-white text-neutral-800 shadow-sm"
-								: "text-neutral-500 hover:text-neutral-700"
+								: "text-neutral-600 hover:text-neutral-700"
 						}`}
 					>
 						年次
@@ -341,7 +341,7 @@ export default function AnalysisReport({
 			</div>
 
 			{/* メインカード */}
-			<div className="bg-white rounded-xl shadow-sm border border-neutral-100 min-h-60 overflow-hidden transition-all duration-500">
+			<div className="bg-white rounded-xl shadow-sm border border-neutral-200 min-h-60 overflow-hidden transition-all duration-500">
 				{isLoading ? (
 					<div className="h-full flex flex-col items-center justify-center py-20 text-neutral-400 p-4">
 						<FontAwesomeIcon icon={faSpinner} spin className="text-3xl mb-3" />
@@ -359,7 +359,7 @@ export default function AnalysisReport({
 												name="analysisMonth"
 												value={selectedMonth}
 												onChange={handleMonthChange}
-												className="w-36 md:w-40 text-sm"
+												className="w-36 md:w-40"
 												aria-label="収支レポートの表示月"
 											>
 												{availableMonths.length > 0 ? (
@@ -380,7 +380,7 @@ export default function AnalysisReport({
 												name="analysisYear"
 												value={selectedYear}
 												onChange={handleYearChange}
-												className="w-36 md:w-40 text-sm"
+												className="w-36 md:w-40"
 												aria-label="収支レポートの表示年"
 											>
 												{yearOptions.map((y) => (
@@ -406,15 +406,15 @@ export default function AnalysisReport({
 											onClick={() => handleTabChange("income")}
 											className={`w-full flex justify-between items-end p-2 rounded-lg transition-all duration-200 group ${
 												activeTab === "income"
-													? "bg-emerald-50 ring-1 ring-emerald-200 shadow-xs"
+													? "bg-success-light ring-1 ring-success/20 shadow-xs"
 													: "hover:bg-neutral-50"
 											}`}
 										>
-											<span className="text-sm font-bold text-neutral-500 group-hover:text-emerald-600 transition-colors mb-1">
+											<span className="text-sm font-bold text-neutral-600 group-hover:text-success transition-colors mb-1">
 												収入
 											</span>
-											<span className="text-xl font-bold text-emerald-600 tabular-nums tracking-tight">
-												<span className="text-lg text-emerald-500 mr-1 font-bold">
+											<span className="text-xl font-bold text-success tabular-nums tracking-tight">
+												<span className="text-lg text-success mr-1 font-bold">
 													+
 												</span>
 												{format(stats.income)}
@@ -426,15 +426,15 @@ export default function AnalysisReport({
 											onClick={() => handleTabChange("expense")}
 											className={`w-full flex justify-between items-end p-2 rounded-lg transition-all duration-200 group ${
 												activeTab === "expense"
-													? "bg-rose-50 ring-1 ring-rose-200 shadow-xs"
+													? "bg-danger-light ring-1 ring-danger/20 shadow-xs"
 													: "hover:bg-neutral-50"
 											}`}
 										>
-											<span className="text-sm font-bold text-neutral-500 group-hover:text-rose-600 transition-colors mb-1">
+											<span className="text-sm font-bold text-neutral-600 group-hover:text-danger transition-colors mb-1">
 												支出
 											</span>
-											<span className="text-xl font-bold text-rose-600 tabular-nums tracking-tight">
-												<span className="text-lg text-rose-500 mr-1 font-bold">
+											<span className="text-xl font-bold text-danger tabular-nums tracking-tight">
+												<span className="text-lg text-danger mr-1 font-bold">
 													-
 												</span>
 												{format(stats.expense)}
@@ -451,11 +451,11 @@ export default function AnalysisReport({
 											</span>
 											<span
 												className={`text-2xl font-bold tabular-nums tracking-tight ${
-													stats.balance >= 0 ? "text-indigo-600" : "text-rose-600"
+													stats.balance >= 0 ? "text-primary" : "text-danger"
 												}`}
 											>
 												{stats.balance > 0 && (
-													<span className="text-xl text-indigo-500 mr-1 font-bold">
+													<span className="text-xl text-primary mr-1 font-bold">
 														+
 													</span>
 												)}
@@ -484,7 +484,7 @@ export default function AnalysisReport({
 													name="analysisMonth"
 													value={selectedMonth}
 													onChange={handleMonthChange}
-													className="w-36 md:w-40 text-sm"
+													className="w-36 md:w-40"
 													aria-label="収支レポートの表示月"
 												>
 													{availableMonths.length > 0 ? (
@@ -505,7 +505,7 @@ export default function AnalysisReport({
 													name="analysisYear"
 													value={selectedYear}
 													onChange={handleYearChange}
-													className="w-36 md:w-40 text-sm"
+													className="w-36 md:w-40"
 													aria-label="収支レポートの表示年"
 												>
 													{yearOptions.map((y) => (
@@ -519,7 +519,7 @@ export default function AnalysisReport({
 												<button
 													onClick={handleExport}
 													disabled={isLoading || currentTransactions.length === 0}
-													className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary hover:bg-indigo-100 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+													className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary hover:bg-primary/15 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
 													title="CSV出力"
 												>
 													<FontAwesomeIcon icon={faFileCsv} />
@@ -532,7 +532,7 @@ export default function AnalysisReport({
 											<>
 												{/* 中央情報表示 */}
 												<div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0">
-													<div className="text-sm text-neutral-500 font-medium mb-0.5">
+													<div className="text-sm text-neutral-600 font-medium mb-0.5">
 														{activeItem
 															? activeItem.name
 															: activeTab === "income"
@@ -542,8 +542,8 @@ export default function AnalysisReport({
 													<div
 														className={`text-2xl md:text-3xl font-bold tracking-tight tabular-nums ${
 															activeTab === "income"
-																? "text-emerald-600"
-																: "text-rose-600"
+																? "text-success"
+																: "text-danger"
 														}`}
 													>
 														{activeItem
@@ -602,7 +602,9 @@ export default function AnalysisReport({
 																				? 1
 																				: 0.3,
 																		stroke:
-																			activeIndex === index ? "#fff" : "none",
+																			activeIndex === index
+																				? utils.THEME_COLORS.white
+																				: "none",
 																		strokeWidth: activeIndex === index ? 2 : 0,
 																		filter:
 																			activeIndex === index

@@ -12,7 +12,7 @@ const ACCOUNT_TABS: TabItem<"asset" | "liability">[] = [
 		type: "liability",
 		label: "負債口座",
 		icon: faCreditCard,
-		activeClass: "border-rose-500 text-rose-600",
+		activeClass: "border-danger text-danger",
 	},
 ];
 

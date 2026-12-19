@@ -352,7 +352,7 @@ const TransactionsSection = ({
 							variant="secondary"
 							aria-label="フィルターをリセット"
 							onClick={onFilterReset}
-							className="whitespace-nowrap bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-800 px-4 py-2 rounded-lg transition-all text-sm font-bold flex items-center gap-2 shrink-0"
+							className="whitespace-nowrap h-9 text-sm shrink-0"
 						>
 							<FontAwesomeIcon icon={faTimes} />
 							<span>クリア</span>
@@ -362,7 +362,7 @@ const TransactionsSection = ({
 			</div>
 
 			{effectiveSearchTerm.trim() !== "" && (
-				<div className="text-xs text-neutral-500 mb-2 flex items-center justify-between px-1">
+				<div className="text-xs text-neutral-600 mb-2 flex items-center justify-between px-1">
 					<span>
 						「<strong className="text-neutral-700">{effectiveSearchTerm}</strong>」の検索結果: <strong className="text-primary font-bold">{filteredTransactions.length}</strong> 件
 					</span>
@@ -388,7 +388,7 @@ const TransactionsSection = ({
 						highlightTerm={effectiveSearchTerm}
 					/>
 				) : (
-					<div className="py-10 text-center text-neutral-500 bg-white rounded-xl shadow-sm border border-neutral-100">
+					<div className="py-10 text-center text-neutral-600 bg-white rounded-xl shadow-sm border border-neutral-200">
 						<p>
 							{effectiveSearchTerm.trim() !== ""
 								? `「${effectiveSearchTerm}」に一致する取引は見つかりませんでした。`
@@ -406,13 +406,13 @@ const TransactionsSection = ({
 					<button
 						id="add-transaction-button"
 						aria-label="新しい取引を追加する"
-						className="ai-rainbow-btn w-16 h-16 flex items-center justify-center shadow-lg transform transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-indigo-300"
+						className="ai-rainbow-btn w-16 h-16 flex items-center justify-center shadow-lg transform transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/40"
 						title="取引を手動入力"
 						onClick={onAddClick}
 					>
 						<FontAwesomeIcon
 							icon={faPlus}
-							className="text-2xl text-indigo-600"
+							className="text-2xl text-primary"
 						/>
 					</button>
 				</div>

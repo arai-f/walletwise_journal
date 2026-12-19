@@ -27,18 +27,23 @@ export const SYSTEM_BALANCE_ADJUSTMENT_CATEGORY_ID =
  * Chart.jsなどのJS側で描画するUIコンポーネントの色を一元管理する。
  */
 export const THEME_COLORS = {
+	white: "#ffffff",
 	primary: "#4f46e5",
 	primaryLight: "#eef2ff",
 	primaryRing: "rgba(79, 70, 229, 0.2)",
 	success: "#16a34a",
-	successLight: "#dcfce7",
+	successLight: "#f0fdf4",
+	warning: "#f97316",
+	warningLight: "#fff7ed",
 	danger: "#dc2626",
-	dangerLight: "#fee2e2",
+	dangerLight: "#fef2f2",
 	neutral: {
 		text: "#374151",
-		subtext: "#6b7280",
+		subtext: "#4b5563",
+		disabled: "#9ca3af",
 		border: "#e5e7eb",
 		grid: "#e5e7eb",
+		gridLight: "#f3f4f6",
 		bg: "#f9fafb",
 	},
 };
@@ -368,7 +373,7 @@ export function summarizeTransactions(
 						: id === SYSTEM_BALANCE_ADJUSTMENT_CATEGORY_ID
 							? "残高調整"
 							: "未分類",
-					color: cat ? stringToColor(cat.name) : "#9CA3AF",
+					color: cat ? stringToColor(cat.name) : THEME_COLORS.neutral.disabled,
 				};
 			})
 			.sort((a, b) => b.amount - a.amount);

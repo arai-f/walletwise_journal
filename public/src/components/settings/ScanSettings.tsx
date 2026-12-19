@@ -231,61 +231,61 @@ export default function ScanSettings({}: ScanSettingsProps) {
 			{/* 除外キーワード設定セクション */}
 			<div className="mb-10">
 				<div className="flex justify-between items-center px-5 py-2">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
 						除外キーワード
 					</h3>
 					<button
 						onClick={() => setActiveForm("addKeyword")}
 						disabled={activeForm !== null}
-						className="text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+						className="text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						<FontAwesomeIcon icon={faPlus} /> 追加
 					</button>
 				</div>
 
-				{activeForm === "addKeyword" && (
-					<div className="flex items-center gap-2 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
-						<input
-							type="text"
-							className="grow border-neutral-300 rounded-lg px-2 h-9 text-sm focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
-							placeholder="除外するキーワード"
-							value={newKeyword}
-							onChange={(e) => setNewKeyword(e.target.value)}
-							onCompositionStart={handleCompositionStart}
-							onCompositionEnd={handleCompositionEnd}
-							onKeyDown={(e) => {
-								if (e.key === "Escape") handleCancel();
-								handleKeyDownSafe(e, handleAddKeyword);
-							}}
-							autoFocus
-						/>
-						<button
-							onClick={handleAddKeyword}
-							className="text-emerald-600 hover:text-emerald-700 p-1"
-							title="保存"
-						>
-							<FontAwesomeIcon icon={faCheck} />
-						</button>
-						<button
-							onClick={handleCancel}
-							className="text-red-500 hover:text-red-600 p-1"
-							title="キャンセル"
-						>
-							<FontAwesomeIcon icon={faTimes} />
-						</button>
-					</div>
-				)}
+				<div className="border-y border-neutral-200 bg-white divide-y divide-neutral-100">
+					{activeForm === "addKeyword" && (
+						<div className="flex items-center gap-2 px-5 py-3 bg-neutral-50 animate-fade-in">
+							<input
+								type="text"
+								className="grow border border-neutral-300 rounded-lg px-2 h-9 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+								placeholder="除外するキーワード"
+								value={newKeyword}
+								onChange={(e) => setNewKeyword(e.target.value)}
+								onCompositionStart={handleCompositionStart}
+								onCompositionEnd={handleCompositionEnd}
+								onKeyDown={(e) => {
+									if (e.key === "Escape") handleCancel();
+									handleKeyDownSafe(e, handleAddKeyword);
+								}}
+								autoFocus
+							/>
+							<button
+								onClick={handleAddKeyword}
+								className="text-success hover:text-success-dark p-2 rounded-lg"
+								title="保存"
+							>
+								<FontAwesomeIcon icon={faCheck} />
+							</button>
+							<button
+								onClick={handleCancel}
+								className="text-danger hover:text-danger-dark p-2 rounded-lg"
+								title="キャンセル"
+							>
+								<FontAwesomeIcon icon={faTimes} />
+							</button>
+						</div>
+					)}
 
-				<div className="border-t border-b border-neutral-100 bg-white">
 					{(scanSettings.excludeKeywords || []).map((word) => (
 						<div
 							key={word}
-							className="flex items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition"
+							className="flex items-center justify-between py-3 px-5 hover:bg-neutral-50 transition"
 						>
 							<span className="font-medium text-neutral-900">{word}</span>
 							<button
 								onClick={() => handleDeleteKeyword(word)}
-								className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+								className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 								title="削除"
 							>
 								<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -304,85 +304,85 @@ export default function ScanSettings({}: ScanSettingsProps) {
 			{/* 自動分類ルールセクション */}
 			<div>
 				<div className="flex justify-between items-center px-5 py-2">
-					<h3 className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
+					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
 						自動分類ルール
 					</h3>
 					<button
 						onClick={handleAddRuleStart}
 						disabled={activeForm !== null}
-						className="text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+						className="text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
 					>
 						<FontAwesomeIcon icon={faPlus} /> 追加
 					</button>
 				</div>
 
-				{activeForm === "addRule" && (
-					<div className="flex flex-wrap sm:flex-nowrap items-end gap-3 px-5 py-3 border-y border-neutral-100 bg-neutral-50 animate-fade-in">
-						<div className="w-52 shrink-0">
-							<label className="block mb-1 text-xs font-medium text-neutral-600">
-								キーワード
-							</label>
-							<Input
-								type="text"
-								className="w-full h-9"
-								placeholder="例: スーパー, コンビニ"
-								value={newRuleKeyword}
-								onChange={(e) => setNewRuleKeyword(e.target.value)}
-								onCompositionStart={handleCompositionStart}
-								onCompositionEnd={handleCompositionEnd}
-								onKeyDown={(e) => {
-									if (e.key === "Escape") handleCancel();
-									handleKeyDownSafe(e, handleSaveRule);
-								}}
-								autoFocus
-							/>
+				<div className="border-y border-neutral-200 bg-white divide-y divide-neutral-100">
+					{activeForm === "addRule" && (
+						<div className="flex flex-wrap sm:flex-nowrap items-end gap-3 px-5 py-3 bg-neutral-50 animate-fade-in">
+							<div className="w-full sm:w-52 shrink-0">
+								<label className="block mb-1 text-xs font-medium text-neutral-600">
+									キーワード
+								</label>
+								<Input
+									type="text"
+									className="w-full"
+									placeholder="例: スーパー, コンビニ"
+									value={newRuleKeyword}
+									onChange={(e) => setNewRuleKeyword(e.target.value)}
+									onCompositionStart={handleCompositionStart}
+									onCompositionEnd={handleCompositionEnd}
+									onKeyDown={(e) => {
+										if (e.key === "Escape") handleCancel();
+										handleKeyDownSafe(e, handleSaveRule);
+									}}
+									autoFocus
+								/>
+							</div>
+							<div className="grow w-full sm:w-auto">
+								<label className="block mb-1 text-xs font-medium text-neutral-600">
+									分類先
+								</label>
+								<Select
+									className="w-full"
+									value={newRuleCategory}
+									onChange={(e) => setNewRuleCategory(e.target.value)}
+								>
+									<option value="">カテゴリを選択</option>
+									<optgroup label="支出">
+										{expenseCategories.map((c) => (
+											<option key={c.id} value={c.id}>
+												{c.name}
+											</option>
+										))}
+									</optgroup>
+									<optgroup label="収入">
+										{incomeCategories.map((c) => (
+											<option key={c.id} value={c.id}>
+												{c.name}
+											</option>
+										))}
+									</optgroup>
+								</Select>
+							</div>
+							<div className="flex items-center gap-1 shrink-0">
+								<button
+									onClick={handleSaveRule}
+									className="text-success hover:text-success-dark p-2 rounded-lg"
+									title="保存"
+								>
+									<FontAwesomeIcon icon={faCheck} />
+								</button>
+								<button
+									onClick={handleCancel}
+									className="text-danger hover:text-danger-dark p-2 rounded-lg"
+									title="キャンセル"
+								>
+									<FontAwesomeIcon icon={faTimes} />
+								</button>
+							</div>
 						</div>
-						<div className="grow">
-							<label className="block mb-1 text-xs font-medium text-neutral-600">
-								分類先
-							</label>
-							<Select
-								className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
-								value={newRuleCategory}
-								onChange={(e) => setNewRuleCategory(e.target.value)}
-							>
-								<option value="">カテゴリを選択</option>
-								<optgroup label="支出">
-									{expenseCategories.map((c) => (
-										<option key={c.id} value={c.id}>
-											{c.name}
-										</option>
-									))}
-								</optgroup>
-								<optgroup label="収入">
-									{incomeCategories.map((c) => (
-										<option key={c.id} value={c.id}>
-											{c.name}
-										</option>
-									))}
-								</optgroup>
-							</Select>
-						</div>
-						<div className="flex items-center gap-1 shrink-0">
-							<button
-								onClick={handleSaveRule}
-								className="text-emerald-600 hover:text-emerald-700 p-1"
-								title="保存"
-							>
-								<FontAwesomeIcon icon={faCheck} />
-							</button>
-							<button
-								onClick={handleCancel}
-								className="text-red-500 hover:text-red-600 p-1"
-								title="キャンセル"
-							>
-								<FontAwesomeIcon icon={faTimes} />
-							</button>
-						</div>
-					</div>
-				)}
+					)}
 
-				<div className="border-t border-b border-neutral-100 bg-white">
 					{(scanSettings.categoryRules || []).map((rule) => {
 						const cat = categories.find((c) => c.id === rule.categoryId);
 						const isEditingThis = activeForm === `editRule:${rule.keyword}`;
@@ -391,7 +391,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							return (
 								<div
 									key={rule.keyword}
-									className="flex flex-wrap sm:flex-nowrap items-end gap-3 px-5 py-3 border-b border-neutral-100 last:border-0 bg-neutral-50 animate-fade-in"
+									className="flex flex-wrap sm:flex-nowrap items-end gap-3 px-5 py-3 bg-neutral-50 animate-fade-in"
 								>
 									<div className="w-full sm:w-52 shrink-0">
 										<label className="block mb-1 text-xs font-medium text-neutral-600">
@@ -399,7 +399,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 										</label>
 										<Input
 											type="text"
-											className="w-full h-9"
+											className="w-full"
 											value={newRuleKeyword}
 											onChange={(e) => setNewRuleKeyword(e.target.value)}
 											onCompositionStart={handleCompositionStart}
@@ -416,7 +416,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 											分類先
 										</label>
 										<Select
-											className="w-full h-9 text-sm border-neutral-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600"
+											className="w-full"
 											value={newRuleCategory}
 											onChange={(e) => setNewRuleCategory(e.target.value)}
 										>
@@ -440,14 +440,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 									<div className="flex items-center gap-1 shrink-0">
 										<button
 											onClick={handleSaveRule}
-											className="text-emerald-600 hover:text-emerald-700 p-1"
+											className="text-success hover:text-success-dark p-2 rounded-lg"
 											title="保存"
 										>
 											<FontAwesomeIcon icon={faCheck} />
 										</button>
 										<button
 											onClick={handleCancel}
-											className="text-red-500 hover:text-red-600 p-1"
+											className="text-danger hover:text-danger-dark p-2 rounded-lg"
 											title="キャンセル"
 										>
 											<FontAwesomeIcon icon={faTimes} />
@@ -460,7 +460,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 						return (
 							<div
 								key={rule.keyword}
-								className="flex items-center justify-between py-3 px-5 border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition"
+								className="flex items-center justify-between py-3 px-5 hover:bg-neutral-50 transition"
 							>
 								<div className="flex items-center gap-3 min-w-0">
 									<span className="font-medium text-neutral-900 truncate">
@@ -477,14 +477,14 @@ export default function ScanSettings({}: ScanSettingsProps) {
 								<div className="flex items-center gap-1 shrink-0">
 									<button
 										onClick={() => handleEditRule(rule)}
-										className="text-indigo-600 hover:text-indigo-700 p-2 rounded-lg hover:bg-indigo-50 transition"
+										className="text-primary hover:text-primary-dark p-2 rounded-lg hover:bg-primary-light transition"
 										title="編集"
 									>
 										<FontAwesomeIcon icon={faPen} className="text-sm" />
 									</button>
 									<button
 										onClick={() => handleDeleteRule(rule.keyword)}
-										className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+										className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 										title="削除"
 									>
 										<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

@@ -159,7 +159,7 @@ export default function BillingList({
 								<div className="text-right">
 									{bill.paidAmount > 0 ? (
 										<>
-											<p className="text-xs text-neutral-500">
+											<p className="text-xs text-neutral-600">
 												請求総額: {utils.formatCurrency(bill.amount, isMasked)}
 											</p>
 											<p className="text-xs text-success">
@@ -179,7 +179,7 @@ export default function BillingList({
 								</div>
 								<button
 									onClick={() => handleRecordPayment(bill)}
-									className="w-full md:w-auto bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-dark transition shadow-md"
+									className="w-full md:w-auto bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-dark transition shadow-sm"
 								>
 									<FontAwesomeIcon icon={faCreditCard} className="mr-2" />
 									振替を記録する

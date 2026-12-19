@@ -157,7 +157,7 @@ export default function ScanModal({
 		>
 			{/* ヘッダー */}
 			{step !== "analyzing" && (
-				<div className="flex justify-between items-center p-4 border-b border-neutral-100 shrink-0 bg-white">
+				<div className="flex justify-between items-center p-4 border-b border-neutral-200 shrink-0 bg-white">
 					<h2 className="text-lg font-bold text-neutral-900">
 						{step === "confirm" && "スキャン結果の確認"}
 					</h2>
@@ -179,23 +179,23 @@ export default function ScanModal({
 					<div className="p-6 text-center h-full flex flex-col items-center justify-center grow bg-white">
 						<div className="relative w-14 h-14 mb-4">
 							<div className="absolute inset-0 border-[3px] border-neutral-100 rounded-full"></div>
-							<div className="absolute inset-0 border-[3px] border-indigo-500 rounded-full border-t-transparent animate-spin"></div>
+							<div className="absolute inset-0 border-[3px] border-primary rounded-full border-t-transparent animate-spin"></div>
 							<div className="absolute inset-0 flex items-center justify-center">
 								<FontAwesomeIcon
 									icon={faBolt}
-									className="text-indigo-500 text-lg animate-pulse"
+									className="text-primary text-lg animate-pulse"
 								/>
 							</div>
 						</div>
 						<h3 className="text-lg font-bold text-neutral-800 mb-1">
 							解析中...
 						</h3>
-						<p className="text-neutral-500 text-xs mb-4">
+						<p className="text-neutral-600 text-xs mb-4">
 							Gemini 3.1 Flash Lite が画像を読み取っています
 						</p>
 						<button
 							onClick={handleCancelAnalysis}
-							className="mt-4 px-6 py-2 rounded-full bg-neutral-100 text-neutral-600 text-sm font-bold hover:bg-neutral-200 transition"
+							className="mt-4 px-6 py-2 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 text-sm font-bold transition"
 						>
 							キャンセル
 						</button>
@@ -208,14 +208,14 @@ export default function ScanModal({
 						{/* モバイル用タブ */}
 						<div className="lg:hidden p-2 border-b border-neutral-200 bg-white grid grid-cols-2 gap-2 shrink-0 z-20">
 							<button
-								className={`py-2 text-sm font-bold rounded-lg transition flex items-center justify-center ${activeTab === "list" ? "bg-neutral-800 text-white shadow-sm" : "text-neutral-500 hover:bg-neutral-100"}`}
+								className={`py-2 text-sm font-bold rounded-lg transition flex items-center justify-center ${activeTab === "list" ? "bg-neutral-800 text-white shadow-sm" : "text-neutral-600 hover:bg-neutral-100"}`}
 								onClick={() => setActiveTab("list")}
 							>
 								<FontAwesomeIcon icon={faList} className="mr-2 text-xs" />
 								読み取り結果
 							</button>
 							<button
-								className={`py-2 text-sm font-bold rounded-lg transition flex items-center justify-center ${activeTab === "image" ? "bg-neutral-800 text-white shadow-sm" : "text-neutral-500 hover:bg-neutral-100"}`}
+								className={`py-2 text-sm font-bold rounded-lg transition flex items-center justify-center ${activeTab === "image" ? "bg-neutral-800 text-white shadow-sm" : "text-neutral-600 hover:bg-neutral-100"}`}
 								onClick={() => setActiveTab("image")}
 							>
 								<FontAwesomeIcon icon={faImage} className="mr-2 text-xs" />
@@ -304,7 +304,7 @@ export default function ScanModal({
 										</optgroup>
 									</Select>
 								) : (
-									<div className="text-sm text-red-500 p-2 border border-red-200 rounded-lg bg-red-50">
+									<div className="text-sm text-danger p-2 border border-danger/30 rounded-lg bg-danger-light">
 										<FontAwesomeIcon
 											icon={faExclamationCircle}
 											className="mr-1"
@@ -316,7 +316,7 @@ export default function ScanModal({
 
 							<div className="grow overflow-y-auto bg-white">
 								{transactions.length === 0 && (
-									<div className="text-center py-8 px-4 mx-4 mt-4 bg-red-50 rounded-xl border border-red-100 text-red-600 animate-pulse">
+									<div className="text-center py-8 px-4 mx-4 mt-4 bg-danger-light rounded-xl border border-danger/20 text-danger animate-pulse">
 										<div className="mb-2 text-2xl">
 											<FontAwesomeIcon icon={faExclamationCircle} />
 										</div>
@@ -341,8 +341,8 @@ export default function ScanModal({
 												key={txn.id}
 												className={`group transition-all duration-300 rounded-xl border ${
 													isExpanded
-														? "bg-white border-indigo-300 shadow-lg ring-1 ring-indigo-500/20 z-10 relative"
-														: "bg-white border-neutral-100 shadow-sm hover:border-neutral-300 hover:shadow-md"
+														? "bg-white border-primary/40 shadow-lg ring-1 ring-primary/20 z-10 relative"
+														: "bg-white border-neutral-200 shadow-sm hover:border-neutral-300 hover:shadow-md"
 												}`}
 											>
 												{/* Header (概要) - 展開時は非表示 */}
@@ -361,14 +361,14 @@ export default function ScanModal({
 																	<span
 																		className={`font-bold whitespace-nowrap text-sm ${
 																			txn.type === "income"
-																				? "text-emerald-600"
-																				: "text-rose-600"
+																				? "text-success"
+																				: "text-danger"
 																		}`}
 																	>
 																		¥{Number(txn.amount).toLocaleString()}
 																	</span>
 																</div>
-																<div className="flex items-center gap-2 text-xs text-neutral-500">
+																<div className="flex items-center gap-2 text-xs text-neutral-600">
 																	<span className="font-mono">
 																		{txn.date
 																			? txn.date.substring(5).replace("-", "/")
@@ -380,7 +380,7 @@ export default function ScanModal({
 															</div>
 
 															{/* 展開アイコン */}
-															<div className="text-neutral-300 group-hover:text-neutral-500 transition-colors">
+															<div className="text-neutral-300 group-hover:text-neutral-600 transition-colors">
 																<FontAwesomeIcon icon={faChevronDown} />
 															</div>
 														</div>
@@ -391,8 +391,8 @@ export default function ScanModal({
 												{isExpanded && (
 													<div className="p-4 pt-2 animate-fadeIn">
 														{/* ヘッダー部分（閉じるボタン） */}
-														<div className="flex justify-between items-center mb-4 border-b border-indigo-100 pb-2">
-															<span className="text-xs font-bold text-indigo-500">
+														<div className="flex justify-between items-center mb-4 border-b border-primary/20 pb-2">
+															<span className="text-xs font-bold text-primary">
 																詳細を編集
 															</span>
 															<button
@@ -423,8 +423,6 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		// border-neutral-200 を使用して標準的な見た目に
-																		inputClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg px-2 w-full focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
 																		autoComplete="off"
 																	/>
 																</div>
@@ -432,7 +430,7 @@ export default function ScanModal({
 																	<label className="block text-[10px] font-bold text-neutral-400 mb-1">
 																		収支
 																	</label>
-																	<div className="flex bg-neutral-100 rounded-lg p-1 h-10 border border-neutral-200 w-full">
+																	<div className="flex bg-neutral-100 rounded-lg p-1 h-9 border border-neutral-200 w-full">
 																		<button
 																			type="button"
 																			onClick={() =>
@@ -444,7 +442,7 @@ export default function ScanModal({
 																			}
 																			className={`flex-1 px-1 text-xs rounded-md transition-all font-bold flex items-center justify-center ${
 																				txn.type === "expense"
-																					? "bg-white text-rose-600 shadow-sm"
+																					? "bg-white text-danger shadow-sm"
 																					: "text-neutral-400 hover:text-neutral-600"
 																			}`}
 																		>
@@ -461,7 +459,7 @@ export default function ScanModal({
 																			}
 																			className={`flex-1 px-1 text-xs rounded-md transition-all font-bold flex items-center justify-center ${
 																				txn.type === "income"
-																					? "bg-white text-emerald-600 shadow-sm"
+																					? "bg-white text-success shadow-sm"
 																					: "text-neutral-400 hover:text-neutral-600"
 																			}`}
 																		>
@@ -486,7 +484,7 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		selectClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg w-full px-3 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 truncate"
+																		selectClassName="truncate"
 																	>
 																		{getSortedCategories(txn.type).map((c) => (
 																			<option key={c.id} value={c.id}>
@@ -513,7 +511,7 @@ export default function ScanModal({
 																		}
 																		placeholder="0"
 																		startAdornment="¥"
-																		inputClassName="h-10 text-lg border border-neutral-200 bg-white rounded-lg w-full text-right font-medium pr-3 pl-6 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+																		inputClassName="text-right font-medium"
 																		autoComplete="off"
 																	/>
 																</div>
@@ -536,13 +534,12 @@ export default function ScanModal({
 																				e.target.value,
 																			)
 																		}
-																		inputClassName="h-10 text-sm border border-neutral-200 bg-white rounded-lg px-3 w-full placeholder-neutral-400 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
 																		autoComplete="on"
 																	/>
 																</div>
 																<button
 																	onClick={() => handleDeleteRow(txn.id)}
-																	className="w-10 h-10 shrink-0 flex items-center justify-center text-rose-500 hover:bg-rose-100 rounded-full transition-colors"
+																	className="w-8 h-8 mb-0.5 shrink-0 flex items-center justify-center text-danger hover:bg-danger-light rounded-full transition-colors"
 																	title="削除"
 																>
 																	<FontAwesomeIcon icon={faTrashAlt} />
@@ -560,7 +557,7 @@ export default function ScanModal({
 									<Button
 										variant="dashed"
 										onClick={handleAddRow}
-										className="w-full py-3 text-sm font-bold border-2 border-dashed border-neutral-200 text-neutral-400 rounded-xl hover:border-neutral-300 hover:text-neutral-500 hover:bg-neutral-50"
+										className="w-full py-3 text-sm font-bold border-2 border-dashed border-neutral-200 text-neutral-400 rounded-xl hover:border-neutral-300 hover:text-neutral-600 hover:bg-neutral-50"
 									>
 										<FontAwesomeIcon icon={faPlus} className="mr-2" />
 										行を追加
@@ -583,7 +580,7 @@ export default function ScanModal({
 										variant="primary"
 										onClick={handleSaveTransactions}
 										disabled={!globalAccountId || isSaving}
-										className="px-6 shadow-md"
+										className="px-6"
 									>
 										<FontAwesomeIcon icon={faCheck} className="mr-1" />
 										{isSaving ? "保存中..." : "登録"}

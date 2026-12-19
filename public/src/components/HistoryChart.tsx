@@ -83,11 +83,11 @@ const CustomTooltip = ({ active, payload, label, isMasked, variant }: CustomTool
 				<div className="space-y-2">
 					{/* 総資産 */}
 					<div className="flex items-center justify-between gap-4">
-						<span className="text-neutral-500 text-xs">
+						<span className="text-neutral-600 text-xs">
 							{variant === "cockpit" ? "残高" : "総資産"}
 						</span>
 						<span
-							className={`font-bold tabular-nums text-base ${variant === "cockpit" ? "text-indigo-600" : "text-neutral-700"}`}
+							className={`font-bold tabular-nums text-base ${variant === "cockpit" ? "text-primary" : "text-neutral-700"}`}
 						>
 							{formatCurrency(value, isMasked)}
 						</span>
@@ -98,7 +98,7 @@ const CustomTooltip = ({ active, payload, label, isMasked, variant }: CustomTool
 							<span className="text-neutral-400 text-xs">月間収支</span>
 							<span
 								className={`font-bold tabular-nums text-sm ${
-									isPositive ? "text-emerald-600" : "text-rose-600"
+									isPositive ? "text-success" : "text-danger"
 								}`}
 							>
 								{isPositive ? "+" : ""}
@@ -184,9 +184,11 @@ export default function HistoryChart({
 		);
 	}
 
-	const strokeColor = isCockpit ? "#ffffff" : THEME_COLORS.primary;
-	const gridColor = isCockpit ? "rgba(255,255,255,0.1)" : "#f3f4f6";
-	const textColor = isCockpit ? "rgba(255,255,255,0.6)" : "#6b7280";
+	const strokeColor = isCockpit ? THEME_COLORS.white : THEME_COLORS.primary;
+	const gridColor = isCockpit
+		? "rgba(255,255,255,0.1)"
+		: THEME_COLORS.neutral.gridLight;
+	const textColor = isCockpit ? "rgba(255,255,255,0.6)" : THEME_COLORS.neutral.subtext;
 
 	// コンテナとチャートのクラス定義
 	const containerClass = isCockpit
@@ -323,7 +325,7 @@ export default function HistoryChart({
 									activeDot={{
 										r: 6,
 										strokeWidth: 2,
-										stroke: "#fff",
+										stroke: THEME_COLORS.white,
 										fill: strokeColor,
 									}}
 									animationDuration={800}

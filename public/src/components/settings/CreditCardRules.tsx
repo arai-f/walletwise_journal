@@ -78,7 +78,7 @@ function RuleForm({
 	const isAdding = mode === "add";
 
 	return (
-		<div className="border-y border-neutral-100 bg-neutral-50 animate-fade-in">
+		<div className="bg-neutral-50 animate-fade-in">
 			<div className="p-5">
 				<div className="flex justify-between items-center mb-3">
 					<h4 className="font-bold text-neutral-900 text-sm">
@@ -87,14 +87,14 @@ function RuleForm({
 					<div className="flex items-center gap-2">
 						<button
 							onClick={onSave}
-							className="text-emerald-600 hover:text-emerald-700 p-1"
+							className="text-success hover:text-success-dark p-2 rounded-lg"
 							title="保存"
 						>
 							<FontAwesomeIcon icon={faCheck} />
 						</button>
 						<button
 							onClick={onCancel}
-							className="text-red-500 hover:text-red-600 p-1"
+							className="text-danger hover:text-danger-dark p-2 rounded-lg"
 							title="キャンセル"
 						>
 							<FontAwesomeIcon icon={faTimes} />
@@ -136,7 +136,7 @@ function RuleForm({
 								締め日
 							</label>
 							<div className="flex items-center justify-end gap-2 grow pl-4">
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									毎月
 								</span>
 								<Input
@@ -153,7 +153,7 @@ function RuleForm({
 									min="1"
 									max="31"
 								/>
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									日
 								</span>
 							</div>
@@ -192,7 +192,7 @@ function RuleForm({
 									min="1"
 									max="31"
 								/>
-								<span className="text-sm text-neutral-500 whitespace-nowrap">
+								<span className="text-sm text-neutral-600 whitespace-nowrap">
 									日
 								</span>
 							</div>
@@ -399,30 +399,29 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 				<button
 					onClick={handleAddNew}
 					disabled={editingCardId !== null || availableCards.length === 0}
-					className={`text-indigo-600 font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-indigo-50 rounded transition ${
+					className={`text-primary font-bold text-sm flex items-center gap-1 py-1 px-3 hover:bg-primary-light rounded transition ${
 						editingCardId !== null || availableCards.length === 0
 							? "opacity-50 cursor-not-allowed" // 編集/追加中、または追加できるカードがない場合は無効
-							: "hover:text-indigo-700"
+							: "hover:text-primary-dark"
 					}`}
 				>
 					<FontAwesomeIcon icon={faPlus} /> 追加
 				</button>
 			</div>
 
-			{editingCardId === "new" && (
-				<RuleForm
-					mode="add"
-					formData={formData}
-					onFormChange={setFormData}
-					onSave={handleSave}
-					onCancel={() => setEditingCardId(null)}
-					availableCards={availableCards}
-					assetAccounts={assetAccounts}
-				/>
-			)}
-
 			{/* ルール一覧 */}
-			<div className="bg-white border-t border-b border-neutral-100">
+			<div className="bg-white border-y border-neutral-200 divide-y divide-neutral-100">
+				{editingCardId === "new" && (
+					<RuleForm
+						mode="add"
+						formData={formData}
+						onFormChange={setFormData}
+						onSave={handleSave}
+						onCancel={() => setEditingCardId(null)}
+						availableCards={availableCards}
+						assetAccounts={assetAccounts}
+					/>
+				)}
 				{configuredCards.map((card) => {
 					const rule = rules[card.id];
 					const paymentAccount = accounts.find(
@@ -449,18 +448,18 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 					return (
 						<div
 							key={card.id}
-							className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-3 px-5 border-b border-neutral-100 last:border-0 hover:bg-neutral-50 transition group"
+							className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-3 px-5 hover:bg-neutral-50 transition group"
 						>
 							<div className="w-full">
 								<div className="flex items-center gap-3 mb-1 ">
-									<div className="w-8 h-8 rounded bg-indigo-50 flex items-center justify-center text-indigo-500">
+									<div className="w-8 h-8 rounded bg-primary-light flex items-center justify-center text-primary">
 										<FontAwesomeIcon icon={getIcon(card.icon)} />
 									</div>
 									<span className="font-bold text-neutral-900">
 										{card.name}
 									</span>
 								</div>
-								<div className="text-xs text-neutral-500 flex flex-wrap gap-2 items-center pl-11">
+								<div className="text-xs text-neutral-600 flex flex-wrap gap-2 items-center pl-11">
 									<span>毎月{rule.closingDay}日締め</span>
 									<FontAwesomeIcon
 										icon={faArrowRight}
@@ -478,14 +477,14 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 							<div className="flex items-center gap-1 self-end sm:self-center shrink-0">
 								<button
 									onClick={() => handleEdit(card.id)}
-									className="text-indigo-600 hover:text-indigo-700 p-2 rounded-lg hover:bg-indigo-50 transition"
+									className="text-primary hover:text-primary-dark p-2 rounded-lg hover:bg-primary-light transition"
 									title="編集"
 								>
 									<FontAwesomeIcon icon={faPen} className="text-sm" />
 								</button>
 								<button
 									onClick={() => handleDelete(card.id)}
-									className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition"
+									className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 									title="削除"
 								>
 									<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

@@ -145,16 +145,16 @@ export default function TransactionModal({
 			"flex-1 py-2 text-sm font-bold rounded-full transition-all duration-300 flex items-center justify-center gap-2 relative z-10";
 
 		if (!isActive) {
-			return `${base} text-neutral-500 hover:text-neutral-700 hover:bg-neutral-200/50`;
+			return `${base} text-neutral-600 hover:text-neutral-700 hover:bg-neutral-200/50`;
 		}
 
 		// アクティブ時のスタイル - ソリッドな背景色。
 		if (type === "expense")
-			return `${base} bg-red-500 text-white shadow-lg shadow-red-500/30 transform scale-[1.02]`;
+			return `${base} bg-danger text-white shadow-lg shadow-danger/30 transform scale-[1.02]`;
 		if (type === "income")
-			return `${base} bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 transform scale-[1.02]`;
+			return `${base} bg-success text-white shadow-lg shadow-success/30 transform scale-[1.02]`;
 		if (type === "transfer")
-			return `${base} bg-indigo-500 text-white shadow-lg shadow-indigo-500/30 transform scale-[1.02]`;
+			return `${base} bg-primary text-white shadow-lg shadow-primary/30 transform scale-[1.02]`;
 
 		return base;
 	};
@@ -163,12 +163,12 @@ export default function TransactionModal({
 		<Modal
 			isOpen={isOpen}
 			onClose={onClose}
-			className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-full overflow-y-auto transform transition-all border border-neutral-200"
+			className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-full overflow-y-auto transform transition-all border border-neutral-200"
 			overlayClassName="fixed inset-0 modal-overlay z-50 flex justify-center items-center p-4"
 		>
 			<form className="p-4 md:p-6" onSubmit={handleSubmit}>
-				<div className="flex justify-between items-center mb-6">
-					<h2 className="text-xl font-bold text-neutral-900">{title}</h2>
+				<div className="flex justify-between items-center pb-3 mb-5 border-b border-neutral-200">
+					<h2 className="text-lg font-bold text-neutral-900">{title}</h2>
 					<button
 						type="button"
 						onClick={onClose}
@@ -256,15 +256,15 @@ export default function TransactionModal({
 								<button
 									type="button"
 									onClick={() => fileCameraRef.current?.click()}
-									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-indigo-400 hover:text-indigo-600 transition group"
+									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-primary hover:text-primary transition group"
 								>
-									<div className="w-8 h-8 rounded-full bg-white grid place-items-center shadow-sm text-indigo-500 group-hover:text-white group-hover:bg-indigo-500 transition-colors">
+									<div className="w-8 h-8 rounded-full bg-white grid place-items-center shadow-sm text-primary group-hover:text-white group-hover:bg-primary transition-colors">
 										<FontAwesomeIcon
 											icon={faCamera}
 											className="text-base leading-none"
 										/>
 									</div>
-									<span className="text-xs font-bold text-neutral-600 group-hover:text-indigo-700">
+									<span className="text-xs font-bold text-neutral-600 group-hover:text-primary-dark">
 										読み取り
 									</span>
 								</button>
@@ -272,20 +272,20 @@ export default function TransactionModal({
 								<button
 									type="button"
 									onClick={() => fileUploadRef.current?.click()}
-									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-emerald-400 hover:text-emerald-600 transition group"
+									className="flex flex-col items-center justify-center p-3 gap-2 border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50 hover:bg-neutral-100 hover:border-success hover:text-success transition group"
 								>
-									<div className="w-8 h-8 rounded-full bg-white grid place-items-center shadow-sm text-emerald-500 group-hover:text-white group-hover:bg-emerald-500 transition-colors">
+									<div className="w-8 h-8 rounded-full bg-white grid place-items-center shadow-sm text-success group-hover:text-white group-hover:bg-success transition-colors">
 										<FontAwesomeIcon
 											icon={faImage}
 											className="text-base leading-none"
 										/>
 									</div>
-									<span className="text-xs font-bold text-neutral-600 group-hover:text-emerald-700">
+									<span className="text-xs font-bold text-neutral-600 group-hover:text-success-dark">
 										画像選択
 									</span>
 								</button>
 							</div>
-							<div className="flex justify-center items-center gap-1.5 mb-2 opacity-70">
+							<div className="flex justify-center items-center gap-1.5 mb-2 opacity-50">
 								<span className="text-[10px] text-neutral-400 font-medium">
 									Powered by
 								</span>
@@ -304,7 +304,7 @@ export default function TransactionModal({
 						<div>
 							<label
 								htmlFor="transaction-date"
-								className="block text-xs font-bold text-neutral-500 mb-1"
+								className="block text-xs font-bold text-neutral-600 mb-1"
 							>
 								日付
 							</label>
@@ -322,7 +322,7 @@ export default function TransactionModal({
 						<div>
 							<label
 								htmlFor="transaction-amount"
-								className="block text-xs font-bold text-neutral-500 mb-1"
+								className="block text-xs font-bold text-neutral-600 mb-1"
 							>
 								金額
 							</label>
@@ -348,7 +348,7 @@ export default function TransactionModal({
 								<div>
 									<label
 										htmlFor="transaction-from-account"
-										className="block text-xs font-bold text-neutral-500 mb-1"
+										className="block text-xs font-bold text-neutral-600 mb-1"
 									>
 										支払方法
 									</label>
@@ -369,7 +369,7 @@ export default function TransactionModal({
 								<div>
 									<label
 										htmlFor="transaction-category"
-										className="block text-xs font-bold text-neutral-500 mb-1"
+										className="block text-xs font-bold text-neutral-600 mb-1"
 									>
 										カテゴリ
 									</label>
@@ -398,7 +398,7 @@ export default function TransactionModal({
 								<div>
 									<label
 										htmlFor="transaction-from-account"
-										className="block text-xs font-bold text-neutral-500 mb-1"
+										className="block text-xs font-bold text-neutral-600 mb-1"
 									>
 										振替元
 									</label>
@@ -419,7 +419,7 @@ export default function TransactionModal({
 								<div>
 									<label
 										htmlFor="transaction-to-account"
-										className="block text-xs font-bold text-neutral-500 mb-1"
+										className="block text-xs font-bold text-neutral-600 mb-1"
 									>
 										振替先
 									</label>
@@ -444,7 +444,7 @@ export default function TransactionModal({
 					<div>
 						<label
 							htmlFor="transaction-description"
-							className="block text-xs font-bold text-neutral-500 mb-1"
+							className="block text-xs font-bold text-neutral-600 mb-1"
 						>
 							詳細 (任意)
 						</label>
@@ -462,7 +462,7 @@ export default function TransactionModal({
 					<div>
 						<label
 							htmlFor="transaction-memo"
-							className="block text-xs font-bold text-neutral-500 mb-1"
+							className="block text-xs font-bold text-neutral-600 mb-1"
 						>
 							メモ (任意)
 						</label>
@@ -505,7 +505,7 @@ export default function TransactionModal({
 							type="submit"
 							variant="primary"
 							disabled={isSaving}
-							className="px-6 py-2 shadow-md hover:shadow-lg transform active:scale-95"
+							className="px-6 py-2 shadow-sm transform active:scale-95"
 						>
 							{isSaving && (
 								<FontAwesomeIcon icon={faSpinner} spin className="mr-2" />
