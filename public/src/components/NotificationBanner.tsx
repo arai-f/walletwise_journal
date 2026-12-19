@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Portal from "./ui/Portal";
 
 /**
  * 通知データの型定義。
@@ -17,34 +18,69 @@ interface NotificationData {
 const NotificationBanner = () => {
 	const [notification, setNotification] = useState<NotificationData | null>(null);
 	const [isVisible, setIsVisible] = useState(false);
+	const hideTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+		undefined,
+	);
+	const unmountTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+		undefined,
+	);
+	const rafIdRef = useRef<number | undefined>(undefined);
+
+	const clearTimers = useCallback(() => {
+		if (hideTimerRef.current) {
+			clearTimeout(hideTimerRef.current);
+			hideTimerRef.current = undefined;
+		}
+		if (unmountTimerRef.current) {
+			clearTimeout(unmountTimerRef.current);
+			unmountTimerRef.current = undefined;
+		}
+		if (rafIdRef.current !== undefined) {
+			cancelAnimationFrame(rafIdRef.current);
+			rafIdRef.current = undefined;
+		}
+	}, []);
+
+	const dismiss = useCallback(() => {
+		if (hideTimerRef.current) {
+			clearTimeout(hideTimerRef.current);
+			hideTimerRef.current = undefined;
+		}
+		setIsVisible(false);
+		if (unmountTimerRef.current) clearTimeout(unmountTimerRef.current);
+		unmountTimerRef.current = setTimeout(() => {
+			setNotification(null);
+			unmountTimerRef.current = undefined;
+		}, 350);
+	}, []);
 
 	/**
 	 * 通知イベントを監視する副作用。
 	 * 通知を受け取ると表示状態にし、一定時間後に非表示にするタイマーをセットする。
 	 */
 	useEffect(() => {
-		let timeoutId: ReturnType<typeof setTimeout> | undefined;
-		// カスタムイベントリスナーの設定
-		const handleNotification = (e) => {
-			if (timeoutId) clearTimeout(timeoutId);
-			const { message, type } = e.detail;
+		const handleNotification = (e: Event) => {
+			const customEvent = e as CustomEvent<NotificationData>;
+			clearTimers();
+			const { message, type } = customEvent.detail;
 			setNotification({ message, type });
-			setIsVisible(true);
+			rafIdRef.current = requestAnimationFrame(() => {
+				setIsVisible(true);
+				rafIdRef.current = undefined;
+			});
 
 			// 3秒後に自動的に非表示にする。
-			timeoutId = setTimeout(() => {
-				setIsVisible(false);
+			hideTimerRef.current = setTimeout(() => {
+				dismiss();
 			}, 3000);
 		};
 
 		window.addEventListener("walletwise-notification", handleNotification);
 		return () => {
 			window.removeEventListener("walletwise-notification", handleNotification);
-			if (timeoutId) clearTimeout(timeoutId);
+			clearTimers();
 		};
-	}, []);
-
-	if (!notification) return null;
+	}, [clearTimers, dismiss]);
 
 	const typeConfig = {
 		success: "bg-success",
@@ -53,27 +89,39 @@ const NotificationBanner = () => {
 		info: "bg-primary",
 	};
 
-	const bgColor = typeConfig[notification.type] || typeConfig.error;
+	const bgColor = notification
+		? typeConfig[notification.type] || typeConfig.error
+		: typeConfig.error;
 
 	return (
-		<div
-			className={`fixed top-0 left-0 right-0 z-100 pointer-events-none transition-transform duration-300 ease-in-out ${
-				isVisible ? "translate-y-0" : "-translate-y-full"
-			}`}
-			onTransitionEnd={() => {
-				if (!isVisible) {
-					setNotification(null);
-				}
-			}}
-		>
-			{/* iOS 26以降のSafariで上部バーの色が通知色に固定されるのを防ぐため、fixed要素自身には背景色を持たせず内側要素に分離する */}
-			<div
-				className={`p-4 text-center text-white font-bold shadow-lg pointer-events-auto ${bgColor}`}
-				onClick={() => setIsVisible(false)}
-			>
-				<span id="notification-message">{notification.message}</span>
-			</div>
-		</div>
+		<Portal>
+			{notification && (
+				/* iOS 26以降のSafariで上部バーの色が通知色にサンプリング・固定されるのを防ぐため、
+				   上端(y=0〜4px)および画面両端から離し、幅もサンプリング閾値(約80%)未満の75%に抑えたフローティングトーストとして描画する */
+				<div
+					className={`fixed top-[calc(env(safe-area-inset-top,0px)+0.75rem)] inset-x-0 mx-auto w-[75%] max-w-md z-100 pointer-events-none transition-all duration-300 ease-in-out ${
+						isVisible
+							? "translate-y-0 opacity-100"
+							: "-translate-y-[calc(100%+1.5rem)] opacity-0"
+					}`}
+					onTransitionEnd={() => {
+						if (!isVisible) {
+							clearTimers();
+							setNotification(null);
+						}
+					}}
+				>
+					<div
+						role="status"
+						aria-live="polite"
+						className={`w-full px-5 py-3.5 rounded-xl text-center text-sm text-white font-bold shadow-lg pointer-events-auto cursor-pointer ${bgColor}`}
+						onClick={dismiss}
+					>
+						<span id="notification-message">{notification.message}</span>
+					</div>
+				</div>
+			)}
+		</Portal>
 	);
 };
 
