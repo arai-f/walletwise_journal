@@ -111,12 +111,12 @@ export default function IconPicker({
 
 	return (
 		<div
-			className="fixed inset-0 modal-overlay z-60 flex justify-center items-center p-4 bg-black/50"
+			className="fixed inset-0 modal-overlay z-60 flex justify-center items-center p-4"
 			onClick={(e) => {
 				if (e.target === e.currentTarget) onClose();
 			}}
 		>
-			<div className="bg-white rounded-lg shadow-xl w-full max-w-lg">
+			<div className="bg-white rounded-2xl shadow-xl w-full max-w-lg">
 				<div className="p-4 border-b border-neutral-200">
 					<h3 className="font-bold text-lg text-neutral-900">アイコンを選択</h3>
 				</div>

@@ -157,7 +157,7 @@ export default function ScanModal({
 		>
 			{/* ヘッダー */}
 			{step !== "analyzing" && (
-				<div className="flex justify-between items-center p-4 border-b border-neutral-100 shrink-0 bg-white">
+				<div className="flex justify-between items-center p-4 border-b border-neutral-200 shrink-0 bg-white">
 					<h2 className="text-lg font-bold text-neutral-900">
 						{step === "confirm" && "スキャン結果の確認"}
 					</h2>
@@ -304,7 +304,7 @@ export default function ScanModal({
 										</optgroup>
 									</Select>
 								) : (
-									<div className="text-sm text-danger p-2 border border-red-200 rounded-lg bg-red-50">
+									<div className="text-sm text-danger p-2 border border-danger/30 rounded-lg bg-danger-light">
 										<FontAwesomeIcon
 											icon={faExclamationCircle}
 											className="mr-1"
@@ -316,7 +316,7 @@ export default function ScanModal({
 
 							<div className="grow overflow-y-auto bg-white">
 								{transactions.length === 0 && (
-									<div className="text-center py-8 px-4 mx-4 mt-4 bg-red-50 rounded-xl border border-danger-light text-danger animate-pulse">
+									<div className="text-center py-8 px-4 mx-4 mt-4 bg-danger-light rounded-xl border border-danger/20 text-danger animate-pulse">
 										<div className="mb-2 text-2xl">
 											<FontAwesomeIcon icon={faExclamationCircle} />
 										</div>
@@ -342,7 +342,7 @@ export default function ScanModal({
 												className={`group transition-all duration-300 rounded-xl border ${
 													isExpanded
 														? "bg-white border-primary/40 shadow-lg ring-1 ring-primary/20 z-10 relative"
-														: "bg-white border-neutral-100 shadow-sm hover:border-neutral-300 hover:shadow-md"
+														: "bg-white border-neutral-200 shadow-sm hover:border-neutral-300 hover:shadow-md"
 												}`}
 											>
 												{/* Header (概要) - 展開時は非表示 */}
@@ -391,7 +391,7 @@ export default function ScanModal({
 												{isExpanded && (
 													<div className="p-4 pt-2 animate-fadeIn">
 														{/* ヘッダー部分（閉じるボタン） */}
-														<div className="flex justify-between items-center mb-4 border-b border-indigo-100 pb-2">
+														<div className="flex justify-between items-center mb-4 border-b border-primary/20 pb-2">
 															<span className="text-xs font-bold text-primary">
 																詳細を編集
 															</span>
@@ -539,7 +539,7 @@ export default function ScanModal({
 																</div>
 																<button
 																	onClick={() => handleDeleteRow(txn.id)}
-																	className="w-8 h-8 mb-0.5 shrink-0 flex items-center justify-center text-danger hover:bg-rose-100 rounded-full transition-colors"
+																	className="w-8 h-8 mb-0.5 shrink-0 flex items-center justify-center text-danger hover:bg-danger-light rounded-full transition-colors"
 																	title="削除"
 																>
 																	<FontAwesomeIcon icon={faTrashAlt} />

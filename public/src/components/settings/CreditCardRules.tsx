@@ -422,7 +422,7 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 			)}
 
 			{/* ルール一覧 */}
-			<div className="bg-white border-t border-b border-neutral-100">
+			<div className="bg-white border-t border-b border-neutral-200">
 				{configuredCards.map((card) => {
 					const rule = rules[card.id];
 					const paymentAccount = accounts.find(
@@ -485,7 +485,7 @@ export default function CreditCardRules({}: CreditCardRulesProps) {
 								</button>
 								<button
 									onClick={() => handleDelete(card.id)}
-									className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
+									className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 									title="削除"
 								>
 									<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

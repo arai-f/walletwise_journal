@@ -124,7 +124,7 @@ export default function SettingsMenu({
 				onClick={openGuide}
 				className="w-full text-left flex items-center py-3.5 px-5 border-b border-neutral-100 bg-white hover:bg-neutral-50 transition"
 			>
-				<div className="w-8 h-8 rounded-md bg-emerald-50 flex items-center justify-center text-success mr-3 shrink-0">
+				<div className="w-8 h-8 rounded-md bg-success-light flex items-center justify-center text-success mr-3 shrink-0">
 					<FontAwesomeIcon icon={faBook} className="text-sm" />
 				</div>
 				<span className="text-base font-medium text-neutral-900">
@@ -158,7 +158,7 @@ export default function SettingsMenu({
 								onLogout();
 							}
 						}}
-						className="w-full py-3 flex items-center justify-center gap-2 text-danger font-bold bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors mb-4"
+						className="w-full py-3 flex items-center justify-center gap-2 text-danger font-bold bg-danger-light hover:bg-danger/15 rounded-xl transition-colors mb-4"
 					>
 						<FontAwesomeIcon icon={faSignOutAlt} />
 						ログアウト

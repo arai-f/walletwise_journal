@@ -32,9 +32,11 @@ export const THEME_COLORS = {
 	primaryLight: "#eef2ff",
 	primaryRing: "rgba(79, 70, 229, 0.2)",
 	success: "#16a34a",
-	successLight: "#dcfce7",
+	successLight: "#f0fdf4",
+	warning: "#f97316",
+	warningLight: "#fff7ed",
 	danger: "#dc2626",
-	dangerLight: "#fee2e2",
+	dangerLight: "#fef2f2",
 	neutral: {
 		text: "#374151",
 		subtext: "#4b5563",

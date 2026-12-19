@@ -8,7 +8,7 @@ const variants = {
 		"bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-700 font-bold focus:ring-neutral-200",
 	danger:
 		"bg-danger hover:bg-danger-dark text-white font-bold shadow-sm focus:ring-danger",
-	"danger-ghost": "bg-red-50 text-danger hover:bg-danger-light font-bold",
+	"danger-ghost": "bg-danger-light text-danger hover:bg-danger/15 font-bold",
 	success:
 		"bg-success hover:bg-success-dark text-white font-bold shadow-sm focus:ring-success",
 	ghost:
@@ -17,7 +17,7 @@ const variants = {
 		"border-2 border-dashed border-neutral-300 text-neutral-600 hover:bg-neutral-50 hover:border-neutral-400 font-bold",
 	icon: "p-2 text-neutral-600 hover:bg-neutral-100 rounded-full",
 	menu: "block px-6 py-3 text-neutral-800 hover:bg-primary-light text-left w-full",
-	danger_text: "text-danger hover:bg-red-50 font-bold",
+	danger_text: "text-danger hover:bg-danger-light font-bold",
 };
 
 type ButtonVariant = keyof typeof variants;

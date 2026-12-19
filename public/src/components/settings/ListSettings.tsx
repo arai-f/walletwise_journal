@@ -346,7 +346,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 
 				<div
 					ref={listRef}
-					className="border-t border-b border-neutral-100 bg-white"
+					className="border-t border-b border-neutral-200 bg-white"
 				>
 					{items.map((item) => (
 						<ListItem
@@ -371,7 +371,7 @@ export default function ListSettings({ type, title }: ListSettingsProps) {
 					<h3 className="text-xs font-bold text-neutral-600 uppercase tracking-wider px-5 mb-2">
 						残高調整
 					</h3>
-					<div className="border-t border-b border-neutral-100 bg-white">
+					<div className="border-t border-b border-neutral-200 bg-white">
 						{items.map((account) => (
 							<BalanceAdjustItem
 								key={account.id}
@@ -523,7 +523,7 @@ function ListItem({
 				{itemType === "account" && (
 					<button
 						onClick={onEditIcon}
-						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-primary-light hover:bg-indigo-100 text-primary"
+						className="w-9 h-9 flex items-center justify-center rounded-lg transition mr-3 shrink-0 bg-primary-light hover:bg-primary/15 text-primary"
 					>
 						<FontAwesomeIcon icon={getIcon((item as Account).icon)} />
 					</button>
@@ -580,7 +580,7 @@ function ListItem({
 				{isDeletable ? (
 					<button
 						onClick={handleDelete}
-						className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
+						className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 						title="削除"
 					>
 						<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

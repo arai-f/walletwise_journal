@@ -388,7 +388,7 @@ const TransactionsSection = ({
 						highlightTerm={effectiveSearchTerm}
 					/>
 				) : (
-					<div className="py-10 text-center text-neutral-600 bg-white rounded-xl shadow-sm border border-neutral-100">
+					<div className="py-10 text-center text-neutral-600 bg-white rounded-xl shadow-sm border border-neutral-200">
 						<p>
 							{effectiveSearchTerm.trim() !== ""
 								? `「${effectiveSearchTerm}」に一致する取引は見つかりませんでした。`

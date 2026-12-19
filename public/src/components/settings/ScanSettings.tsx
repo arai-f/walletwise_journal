@@ -276,7 +276,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					</div>
 				)}
 
-				<div className="border-t border-b border-neutral-100 bg-white">
+				<div className="border-t border-b border-neutral-200 bg-white">
 					{(scanSettings.excludeKeywords || []).map((word) => (
 						<div
 							key={word}
@@ -285,7 +285,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 							<span className="font-medium text-neutral-900">{word}</span>
 							<button
 								onClick={() => handleDeleteKeyword(word)}
-								className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
+								className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 								title="削除"
 							>
 								<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />
@@ -382,7 +382,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 					</div>
 				)}
 
-				<div className="border-t border-b border-neutral-100 bg-white">
+				<div className="border-t border-b border-neutral-200 bg-white">
 					{(scanSettings.categoryRules || []).map((rule) => {
 						const cat = categories.find((c) => c.id === rule.categoryId);
 						const isEditingThis = activeForm === `editRule:${rule.keyword}`;
@@ -484,7 +484,7 @@ export default function ScanSettings({}: ScanSettingsProps) {
 									</button>
 									<button
 										onClick={() => handleDeleteRule(rule.keyword)}
-										className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-red-50 transition"
+										className="text-danger hover:text-danger-dark p-2 rounded-lg hover:bg-danger-light transition"
 										title="削除"
 									>
 										<FontAwesomeIcon icon={faTrashAlt} className="text-sm" />

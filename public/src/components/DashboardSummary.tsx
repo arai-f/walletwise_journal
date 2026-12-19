@@ -219,10 +219,10 @@ export default function DashboardSummary({
 						return (
 							<div
 								key={account.id}
-								className={`relative bg-white p-3 rounded-xl shadow-sm border border-neutral-100 cursor-pointer transition-all duration-200 group overflow-hidden ${
+								className={`relative bg-white p-3 rounded-xl shadow-sm border border-neutral-200 cursor-pointer transition-all duration-200 group overflow-hidden ${
 									isActive
 										? "ring-2 ring-primary ring-offset-1"
-										: "hover:shadow-md hover:border-neutral-200 hover:-translate-y-0.5"
+										: "hover:shadow-md hover:border-neutral-300 hover:-translate-y-0.5"
 								}`}
 								onClick={() =>
 									setSelectedAccountId(isActive ? null : account.id)

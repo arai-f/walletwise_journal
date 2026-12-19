@@ -137,7 +137,7 @@ const SECTIONS: TermsSection[] = [
 	{
 		title: "第5条（ライセンスとオープンソース）",
 		icon: faCodeBranch,
-		iconColor: "text-orange-500",
+		iconColor: "text-warning",
 		content: (
 			<>
 				<p className="mb-2">

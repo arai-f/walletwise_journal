@@ -64,12 +64,17 @@
 	/* --- Success (成功・収入: 緑系) --- */
 	--color-success: #16a34a; /* Green-600 */
 	--color-success-dark: #15803d; /* Green-700 */
-	--color-success-light: #dcfce7; /* Green-100 */
+	--color-success-light: #f0fdf4; /* Green-50 */
 
-	/* --- Danger (警告・支出・削除: 赤系) --- */
+	/* --- Warning (注意・警告: オレンジ系) --- */
+	--color-warning: #f97316; /* Orange-500 */
+	--color-warning-dark: #ea580c; /* Orange-600 */
+	--color-warning-light: #fff7ed; /* Orange-50 */
+
+	/* --- Danger (危険・支出・削除: 赤系) --- */
 	--color-danger: #dc2626; /* Red-600 */
 	--color-danger-dark: #b91c1c; /* Red-700 */
-	--color-danger-light: #fee2e2; /* Red-100 */
+	--color-danger-light: #fef2f2; /* Red-50 */
 
 	/* --- Neutral (無彩色: グレー系) --- */
 	--color-neutral-50: #f9fafb;

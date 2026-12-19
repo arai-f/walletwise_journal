@@ -163,12 +163,12 @@ export default function TransactionModal({
 		<Modal
 			isOpen={isOpen}
 			onClose={onClose}
-			className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-full overflow-y-auto transform transition-all border border-neutral-200"
+			className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-full overflow-y-auto transform transition-all border border-neutral-200"
 			overlayClassName="fixed inset-0 modal-overlay z-50 flex justify-center items-center p-4"
 		>
 			<form className="p-4 md:p-6" onSubmit={handleSubmit}>
-				<div className="flex justify-between items-center mb-6">
-					<h2 className="text-xl font-bold text-neutral-900">{title}</h2>
+				<div className="flex justify-between items-center pb-3 mb-5 border-b border-neutral-200">
+					<h2 className="text-lg font-bold text-neutral-900">{title}</h2>
 					<button
 						type="button"
 						onClick={onClose}

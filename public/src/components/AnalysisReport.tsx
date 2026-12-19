@@ -341,7 +341,7 @@ export default function AnalysisReport({
 			</div>
 
 			{/* メインカード */}
-			<div className="bg-white rounded-xl shadow-sm border border-neutral-100 min-h-60 overflow-hidden transition-all duration-500">
+			<div className="bg-white rounded-xl shadow-sm border border-neutral-200 min-h-60 overflow-hidden transition-all duration-500">
 				{isLoading ? (
 					<div className="h-full flex flex-col items-center justify-center py-20 text-neutral-400 p-4">
 						<FontAwesomeIcon icon={faSpinner} spin className="text-3xl mb-3" />
@@ -406,7 +406,7 @@ export default function AnalysisReport({
 											onClick={() => handleTabChange("income")}
 											className={`w-full flex justify-between items-end p-2 rounded-lg transition-all duration-200 group ${
 												activeTab === "income"
-													? "bg-emerald-50 ring-1 ring-emerald-200 shadow-xs"
+													? "bg-success-light ring-1 ring-success/20 shadow-xs"
 													: "hover:bg-neutral-50"
 											}`}
 										>
@@ -426,7 +426,7 @@ export default function AnalysisReport({
 											onClick={() => handleTabChange("expense")}
 											className={`w-full flex justify-between items-end p-2 rounded-lg transition-all duration-200 group ${
 												activeTab === "expense"
-													? "bg-rose-50 ring-1 ring-rose-200 shadow-xs"
+													? "bg-danger-light ring-1 ring-danger/20 shadow-xs"
 													: "hover:bg-neutral-50"
 											}`}
 										>
@@ -519,7 +519,7 @@ export default function AnalysisReport({
 												<button
 													onClick={handleExport}
 													disabled={isLoading || currentTransactions.length === 0}
-													className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary hover:bg-indigo-100 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+													className="w-9 h-9 flex items-center justify-center rounded-lg bg-primary-light text-primary hover:bg-primary/15 transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
 													title="CSV出力"
 												>
 													<FontAwesomeIcon icon={faFileCsv} />
